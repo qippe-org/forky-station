@@ -1,0 +1,45 @@
+# Space background parallax, rendered entirely by the SpaceBackground shader.
+#
+# Shader: "Space background shader" by Caaz (https://godotshaders.com/shader/space-background-shader/),
+# based on DrSmey's space background shader. License: CC0.
+#
+# The layer covers the whole viewport and the shader does the work, so `scale`/`tiled` are unused here.
+# Parallax comes from the shader's `uv_offset` uniform, driven by `slowness` and `scrolling`.
+- type: parallax
+  id: ShaderSpace
+  layers:
+    # Faint nebula, near the camera.
+    - texture:
+        !type:ImageParallaxTextureSource
+        path: "/Textures/_Qippe/Parallaxes/SpaceBackground/blank.png"
+      shader: SpaceBackground
+      fullscreen: true
+      slowness: 0.95
+      scrolling: "0.004, 0.001"
+      samplers:
+        clouds:
+          !type:ImageParallaxTextureSource
+          path: "/Textures/_Qippe/Parallaxes/SpaceBackground/clouds.png"
+        dither_areas:
+          !type:ImageParallaxTextureSource
+          path: "/Textures/_Qippe/Parallaxes/SpaceBackground/dither_areas.png"
+        rifts:
+          !type:ImageParallaxTextureSource
+          path: "/Textures/_Qippe/Parallaxes/SpaceBackground/rifts.png"
+        color_ramp:
+          !type:ImageParallaxTextureSource
+          path: "/Textures/_Qippe/Parallaxes/SpaceBackground/color_ramp.png"
+      shaderParams:
+        steps: "16"
+        edge_size: "0.01"
+        uv_scale: "1.5, 1.5"
+        twinkle_speed: "0.6"
+        rift_strength: "0.55"
+  layersLQ:
+    # Cheap fallback for `parallax.low_quality`. Not a shader layer, so no extra samplers are bound.
+    - texture:
+        !type:GeneratedParallaxTextureSource
+        id: ""
+        configPath: "/Prototypes/Parallaxes/parallax_config.toml"
+      slowness: 0.875
+  layersLQUseHQ: false

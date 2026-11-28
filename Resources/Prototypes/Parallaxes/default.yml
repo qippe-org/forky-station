@@ -6,29 +6,30 @@
   layers:
     - texture:
         !type:ImageParallaxTextureSource
-        path: "/Textures/Parallaxes/layer1.png"
-      slowness: 0.998046875
-      scale: "1, 1"
-    - texture:
-        !type:GeneratedParallaxTextureSource
-        id: "hq_wizard_stars"
-        configPath: "/Prototypes/Parallaxes/parallax_config_stars.toml"
-      slowness: 0.996625
-    - texture:
-        !type:GeneratedParallaxTextureSource
-        id: "hq_wizard_stars_dim"
-        configPath: "/Prototypes/Parallaxes/parallax_config_stars_dim.toml"
-      slowness: 0.989375
-    - texture:
-        !type:GeneratedParallaxTextureSource
-        id: "hq_wizard_stars_faster"
-        configPath: "/Prototypes/Parallaxes/parallax_config_stars-2.toml"
-      slowness: 0.987265625
-    - texture:
-        !type:GeneratedParallaxTextureSource
-        id: "hq_wizard_stars_dim_faster"
-        configPath: "/Prototypes/Parallaxes/parallax_config_stars_dim-2.toml"
-      slowness: 0.984352
+        path: "/Textures/_Qippe/Parallaxes/SpaceBackground/blank.png"
+      shader: SpaceBackground
+      fullscreen: true
+      slowness: 0.95
+      scrolling: "0.004, 0.001"
+      samplers:
+        clouds:
+          !type:ImageParallaxTextureSource
+          path: "/Textures/_Qippe/Parallaxes/SpaceBackground/clouds.png"
+        dither_areas:
+          !type:ImageParallaxTextureSource
+          path: "/Textures/_Qippe/Parallaxes/SpaceBackground/dither_areas.png"
+        rifts:
+          !type:ImageParallaxTextureSource
+          path: "/Textures/_Qippe/Parallaxes/SpaceBackground/rifts.png"
+        color_ramp:
+          !type:ImageParallaxTextureSource
+          path: "/Textures/_Qippe/Parallaxes/SpaceBackground/color_ramp.png"
+      shaderParams:
+        steps: "16"
+        edge_size: "0.01"
+        uv_scale: "1.5, 1.5"
+        twinkle_speed: "0.6"
+        rift_strength: "0.55"
   layersLQ:
     - texture:
         !type:GeneratedParallaxTextureSource
@@ -38,34 +39,36 @@
   layersLQUseHQ: false
 
 # Because hyperspace and the menu need their own.
+# Same shader, but a much heavier parallax shift so hyperspace/menu drift reads as movement.
 - type: parallax
   id: FastSpace
   layers:
     - texture:
         !type:ImageParallaxTextureSource
-        path: "/Textures/Parallaxes/layer1.png"
+        path: "/Textures/_Qippe/Parallaxes/SpaceBackground/blank.png"
+      shader: SpaceBackground
+      fullscreen: true
       slowness: 0.5
-      scale: "3, 3"
-    - texture:
-        !type:GeneratedParallaxTextureSource
-        id: "hq_wizard_stars"
-        configPath: "/Prototypes/Parallaxes/parallax_config_stars.toml"
-      slowness: 0.25
-    - texture:
-        !type:GeneratedParallaxTextureSource
-        id: "hq_wizards_star_slower"
-        configPath: "/Prototypes/Parallaxes/parallax_config_stars-2.toml"
-      slowness: 0.15
-    - texture:
-        !type:GeneratedParallaxTextureSource
-        id: "hq_wizard_stars_dim"
-        configPath: "/Prototypes/Parallaxes/parallax_config_stars_dim.toml"
-      slowness: 0.375
-    - texture:
-        !type:GeneratedParallaxTextureSource
-        id: "hq_wizard_stars_dim_faster"
-        configPath: "/Prototypes/Parallaxes/parallax_config_stars_dim-2.toml"
-      slowness: 0.125
+      scrolling: "0.004, 0.001"
+      samplers:
+        clouds:
+          !type:ImageParallaxTextureSource
+          path: "/Textures/_Qippe/Parallaxes/SpaceBackground/clouds.png"
+        dither_areas:
+          !type:ImageParallaxTextureSource
+          path: "/Textures/_Qippe/Parallaxes/SpaceBackground/dither_areas.png"
+        rifts:
+          !type:ImageParallaxTextureSource
+          path: "/Textures/_Qippe/Parallaxes/SpaceBackground/rifts.png"
+        color_ramp:
+          !type:ImageParallaxTextureSource
+          path: "/Textures/_Qippe/Parallaxes/SpaceBackground/color_ramp.png"
+      shaderParams:
+        steps: "16"
+        edge_size: "0.01"
+        uv_scale: "1.5, 1.5"
+        twinkle_speed: "0.6"
+        rift_strength: "0.55"
   layersLQ:
     - texture:
         !type:GeneratedParallaxTextureSource
@@ -73,4 +76,5 @@
         configPath: "/Prototypes/Parallaxes/parallax_config.toml"
       slowness: 0.5
   layersLQUseHQ: false
+
 

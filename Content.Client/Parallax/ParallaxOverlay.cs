@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client._Qippe.Parallax;
 using Content.Client.Parallax.Managers;
 using Content.Shared.CCVar;
 using Content.Shared.Parallax.Biomes;
@@ -49,22 +50,49 @@ public sealed partial class ParallaxOverlay : Overlay
             return;
 
         var position = args.Viewport.Eye?.Position.Position ?? Vector2.Zero;
+        // The quad is drawn in world space, so the nebula (driven by UVs) already rotates with the
+        // camera. Fullscreen shaders that generate detail from screen coordinates have to be told
+        // about the rotation, or that detail stays pinned to the screen.
+        var rotation = (float) (args.Viewport.Eye?.Rotation ?? Angle.Zero).Theta;
         var worldHandle = args.WorldHandle;
 
         var layers = _parallax.GetParallaxLayers(args.MapId);
         var realTime = (float) _timing.RealTime.TotalSeconds;
 
+        // World-space size of the visible area, used to convert parallax shifts into UV offsets.
+        var viewportSize = args.WorldAABB.Size;
+
         foreach (var layer in layers)
         {
             ShaderInstance? shader;
 
-            if (!string.IsNullOrEmpty(layer.Config.Shader))
+            if (layer.Shader != null)
+                shader = layer.Shader;
+            else if (!string.IsNullOrEmpty(layer.Config.Shader))
                 shader = _prototypeManager.Index<ShaderPrototype>(layer.Config.Shader).Instance();
             else
                 shader = null;
 
             worldHandle.UseShader(shader);
             var tex = layer.Texture;
+
+            if (layer.Config.Fullscreen)
+            {
+                // One quad over the whole visible area, with UVs spanning 0-1.
+                // Parallax comes from the shader's UV offset rather than from moving the quad,
+                // otherwise the layer would leave gaps at the edges of the screen.
+                if (shader is { Mutable: true } && layer.Config.UVOffsetUniform is { } offsetUniform)
+                {
+                    var uvOffset = ParallaxMaths.GetUVOffset(layer.Config, position, _manager.ParallaxAnchor, realTime, viewportSize);
+                    shader.SetParameter(offsetUniform, uvOffset);
+
+                    if (layer.Config.RotationUniform is { } rotationUniform)
+                        shader.SetParameter(rotationUniform, rotation);
+                }
+
+                worldHandle.DrawTextureRect(tex, args.WorldAABB);
+                continue;
+            }
 
             // Size of the texture in world units.
             var size = (tex.Size / (float) EyeManager.PixelsPerMeter) * layer.Config.Scale;

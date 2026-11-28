@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.Numerics;
 
 namespace Content.Client.Parallax.Data;
@@ -66,5 +67,56 @@ public sealed partial class ParallaxLayerConfig
     [DataField("scrolling")] public Vector2 Scrolling = Vector2.Zero;
 
     [DataField("shader")] public string? Shader = "unshaded";
+
+    /// <summary>
+    /// Extra sampler2D uniforms for <see cref="Shader"/>, mapping uniform name to texture source.
+    /// </summary>
+    /// <remarks>
+    /// Layers whose shader needs input textures (noise maps, gradients, ...) bind them here.
+    /// A layer with any samplers gets its own shader instance, so binding is free per-layer.
+    /// </remarks>
+    [DataField("samplers")]
+    public Dictionary<string, IParallaxTextureSource> Samplers { get; set; } = new();
+
+    /// <summary>
+    /// Scalar/vector uniform overrides for <see cref="Shader"/>, mapping uniform name to a value.
+    /// </summary>
+    /// <remarks>
+    /// Accepts the same formats as <see cref="ShaderPrototype"/>: floats, ints, bools, colours and vectors.
+    /// </remarks>
+    [DataField("shaderParams")]
+    public Dictionary<string, string>? ShaderParams { get; set; }
+
+    /// <summary>
+    /// If true, this layer is drawn once across the whole viewport with UVs spanning 0-1
+    /// rather than being tiled.
+    /// </summary>
+    /// <remarks>
+    /// Intended for full-screen procedural shaders. Use <see cref="UVOffsetUniform"/> to keep the
+    /// parallax shift, since the quad itself never moves.
+    /// </remarks>
+    [DataField("fullscreen")]
+    public bool Fullscreen { get; set; }
+
+    /// <summary>
+    /// Uniform that receives the layer's parallax shift, in UV units.
+    /// </summary>
+    /// <remarks>
+    /// Only used when <see cref="Fullscreen"/> is set. Set to null to disable.
+    /// </remarks>
+    [DataField("uvOffsetUniform")]
+    public string? UVOffsetUniform { get; set; } = "uv_offset";
+
+    /// <summary>
+    /// Uniform that receives the viewport's rotation, in radians.
+    /// </summary>
+    /// <remarks>
+    /// Only used when <see cref="Fullscreen"/> is set. Set to null to disable.
+    /// A fullscreen layer's quad is drawn in world space, so its texture-driven detail already rotates
+    /// with the camera. Shaders that generate detail from <c>SCREEN_UV</c>/<c>FRAGCOORD</c> need this
+    /// to rotate that detail the same way, otherwise it stays pinned to the screen.
+    /// </remarks>
+    [DataField("rotationUniform")]
+    public string? RotationUniform { get; set; } = "rotation";
 }
 

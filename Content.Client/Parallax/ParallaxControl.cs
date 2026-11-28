@@ -1,4 +1,4 @@
-using System.Numerics;
+﻿using System.Numerics;
 using Content.Client.Parallax.Data;
 using Content.Client.Parallax.Managers;
 using Robust.Client.Graphics;
@@ -18,6 +18,7 @@ public sealed partial class ParallaxControl : Control
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IParallaxManager _parallaxManager = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
 
     private string _parallaxPrototype = "FastSpace";
 
@@ -53,7 +54,42 @@ public sealed partial class ParallaxControl : Control
 
         foreach (var layer in _parallaxManager.GetParallaxLayers(_parallaxPrototype))
         {
+            ShaderInstance? shader;
+
+            if (layer.Shader != null)
+                shader = layer.Shader;
+            else if (!string.IsNullOrEmpty(layer.Config.Shader))
+                shader = _prototypeManager.Index<ShaderPrototype>(layer.Config.Shader).Instance();
+            else
+                shader = null;
+
+            handle.UseShader(shader);
+
             var tex = layer.Texture;
+
+            if (layer.Config.Fullscreen)
+            {
+                // One quad over the whole control, with UVs spanning 0-1.
+                // Parallax comes from the shader's UV offset rather than from moving the quad.
+                if (shader is { Mutable: true } && layer.Config.UVOffsetUniform is { } offsetUniform)
+                {
+                    // Menus scroll via Offset/Speed rather than an eye position, so feed that in instead.
+                    // Matches the tiled path, where the drawn offset is -(offset * slowness).
+                    var uvOffset = Size.X <= 0f || Size.Y <= 0f
+                        ? Vector2.Zero
+                        : offset * layer.Config.Slowness / Size;
+                    shader.SetParameter(offsetUniform, uvOffset);
+
+                    // A menu has no eye, so there is nothing to rotate by. Set it explicitly rather
+                    // than leaving a stale value from a previous instance.
+                    if (layer.Config.RotationUniform is { } rotationUniform)
+                        shader.SetParameter(rotationUniform, 0f);
+                }
+
+                handle.DrawTextureRect(tex, UIBox2.FromDimensions(Vector2.Zero, Size));
+                continue;
+            }
+
             var texSize = new Vector2i(
                 (int)(tex.Size.X * Size.X * layer.Config.Scale.X / 1920 * ScaleX),
                 (int)(tex.Size.Y * Size.X * layer.Config.Scale.Y / 1920 * ScaleY)
@@ -90,6 +126,7 @@ public sealed partial class ParallaxControl : Control
                 handle.DrawTextureRect(tex, UIBox2.FromDimensions(origin, texSize));
             }
         }
+
+        handle.UseShader(null);
     }
 }
-

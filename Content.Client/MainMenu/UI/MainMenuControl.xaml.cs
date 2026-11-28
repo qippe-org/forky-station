@@ -26,6 +26,7 @@ public sealed partial class MainMenuControl : Control
         "PlasmaStation",
         "AmberStation",
         "FastSpace",
+        "ShaderSpace",
         "AspidParallax",
         "OriginStation",
         "Default",
