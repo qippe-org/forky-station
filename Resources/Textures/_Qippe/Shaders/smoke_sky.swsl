@@ -1,0 +1,116 @@
+// Smoke/fog sky parallax.
+//
+// Port of "Smoke or fog" by Ultipuk (https://ultipuk.xyz), https://godotshaders.com/shader/smoke-or-fog,
+// itself based on "Wind of change" by FatumR (https://www.shadertoy.com/view/ldBSDd). License: CC0.
+//
+// Differences from the original, which was a Godot `canvas_item` shader:
+//  * UV is offset by `uv_offset` so the layer takes part in parallax instead of sitting still.
+//  * The colour ramp is sampled with wrap:none and clamped, so drifting past the ends of the ramp
+//    clamps to the end colour rather than bleeding the far edge in.
+//  * An octave cutoff is applied because the accumulation is O(4^octaves) noise lookups per pixel.
+//
+// TIME is Robust's builtin wall clock (fed from IGameTiming.RealTime), so the smoke animates without
+// any per-layer wiring.
+//
+// This is a fullscreen parallax layer: one viewport-sized quad is drawn with UVs 0..1.
+
+uniform sampler2D color_gradient;
+
+// Number of noise octaves. Each extra octave quadruples the per-pixel cost of the fractal, so this
+// is deliberately lower than the original's 8; 5 is where the smoke stops looking noticeably smoother.
+//
+// This is a float rather than an int on purpose: ParallaxManager's shaderParams parser infers types
+// from the value's shape and always produces floats, and Clyde dispatches on the boxed CLR type, so
+// an int uniform would never receive its value.
+uniform highp float octaves = 5.0;
+uniform highp float speed_1 = 0.4;
+uniform highp float speed_2 = 0.15;
+uniform highp float smoke_persistance = 2.5;
+uniform highp float smoke_amplitude = 0.55;
+uniform highp float smoke_starting_offset = 0.02;
+
+// Parallax shift in UV units, driven per layer.
+uniform highp vec2 uv_offset = vec2(0.0, 0.0);
+// Scales the noise so the smoke reads at a useful size on a 1080p viewport.
+uniform highp vec2 uv_scale = vec2(1.0, 1.0);
+
+// Guard so a prototype can't set octaves high enough to stall the GPU.
+const highp int MAX_OCTAVES = 6;
+
+highp float rand(highp vec2 co)
+{
+    return fract(sin(dot(co.xy, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+highp float rand2(highp vec2 co)
+{
+    return fract(cos(dot(co.xy, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+// Rough value noise implementation.
+highp float value_noise_simple(highp vec2 vl)
+{
+    highp float min_step = 1.0;
+    highp vec2 grid = floor(vl);
+    highp vec2 grid_pnt_1 = grid;
+    highp vec2 grid_pnt_2 = vec2(grid.x, grid.y + min_step);
+    highp vec2 grid_pnt_3 = vec2(grid.x + min_step, grid.y);
+    highp vec2 grid_pnt_4 = vec2(grid_pnt_3.x, grid_pnt_2.y);
+
+    highp float s = rand2(grid);
+    highp float t = rand2(grid_pnt_3);
+    highp float u = rand2(grid_pnt_2);
+    highp float v = rand2(grid_pnt_4);
+
+    highp float x1 = smoothstep(0.0, 1.0, fract(vl.x));
+    highp float interp_x1 = mix(s, t, x1);
+    highp float interp_x2 = mix(u, v, x1);
+
+    highp float y = smoothstep(0.0, 1.0, fract(vl.y));
+    highp float interp_y = mix(interp_x1, interp_x2, y);
+
+    return interp_y;
+}
+
+highp float fractal_noise(highp vec2 vl)
+{
+    highp float persistance = smoke_persistance;
+    highp float amplitude = smoke_amplitude;
+    highp float result = smoke_starting_offset;
+    highp vec2 p = vl;
+
+    for (int i = 0; i < MAX_OCTAVES; i++)
+    {
+        if (float(i) >= octaves)
+            break;
+
+        result += amplitude * value_noise_simple(p);
+        amplitude /= persistance;
+        p *= persistance;
+    }
+
+    return result;
+}
+
+highp float complex_fbm(highp vec2 p)
+{
+    highp float slow = TIME * speed_1;
+    highp float fast = TIME * speed_2;
+
+    // Main front.
+    highp vec2 offset_1 = vec2(slow, 0.0);
+    // Sub fronts.
+    highp vec2 offset_2 = vec2(sin(fast) * 0.1, 0.0);
+
+    return fractal_noise(p + offset_1 + fractal_noise(p + fractal_noise(p + 2.0 * fractal_noise(p - offset_2))));
+}
+
+void fragment()
+{
+    highp float fbm = complex_fbm(UV * uv_scale + uv_offset);
+
+    // The ramp is a 1D strip. Sampling is clamped to keep a drifting offset from wrapping around.
+    highp vec3 col = texture2D(color_gradient, vec2(clamp(fbm, 0.0, 1.0), 0.5)).rgb;
+
+    COLOR = vec4(col, 1.0);
+}

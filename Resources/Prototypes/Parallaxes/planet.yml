@@ -1,17 +1,40 @@
+# Sky: fullscreen smoke/fog parallax, rendered by the SmokeSky shader.
+#
+# Shader: "Smoke or fog" by Ultipuk (https://ultipuk.xyz), https://godotshaders.com/shader/smoke-or-fog,
+# based on "Wind of change" by FatumR (https://www.shadertoy.com/view/ldBSDd). License: CC0.
+#
+# The layer covers the whole viewport and the shader does the work, so `scale`/`tiled` are unused here.
+# Parallax comes from the shader's `uv_offset` uniform, driven by `slowness` and `scrolling`.
 - type: parallax
   id: Sky
   layers:
     - texture:
         !type:ImageParallaxTextureSource
-        path: "/Textures/Parallaxes/land.png"
-      slowness: 0.98
-      scale: 1,1
-    - texture:
-        !type:ImageParallaxTextureSource
-        path: "/Textures/Parallaxes/noise.png"
+        path: "/Textures/_Qippe/Parallaxes/SmokeSky/smoke_color_ramp.png"
+      shader: SmokeSky
+      fullscreen: true
       slowness: 0.95
-      scale: "2, 2"
-      scrolling: "0.1, -0.05"
+      scrolling: "0.01, 0.004"
+      samplers:
+        color_gradient:
+          !type:ImageParallaxTextureSource
+          path: "/Textures/_Qippe/Parallaxes/SmokeSky/smoke_color_ramp.png"
+      shaderParams:
+        octaves: "5"
+        speed_1: "0.05"
+        speed_2: "0.03"
+        smoke_persistance: "2.5"
+        smoke_amplitude: "0.55"
+        smoke_starting_offset: "0.02"
+        uv_scale: "1, 1"
+  layersLQ:
+    # Cheap fallback for `parallax.low_quality`. Not a shader layer, so no extra samplers are bound.
+    - texture:
+        !type:GeneratedParallaxTextureSource
+        id: ""
+        configPath: "/Prototypes/Parallaxes/parallax_config.toml"
+      slowness: 0.875
+  layersLQUseHQ: false
 
 - type: parallax
   id: Dirt
