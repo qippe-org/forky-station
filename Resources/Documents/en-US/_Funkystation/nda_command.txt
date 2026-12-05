@@ -8,44 +8,44 @@
           [head=2][bold]NON-DISCLOSURE AGREEMENT[/bold][/head]
 ══════════════════════════════════════════
 
-[head=3]PARTIES[/head]
-This Agreement is between:
+[head=3]СТОРОНЫ[/head]
+Настоящее Соглашение заключается между:
     [color=#1b67a5]Nanotrasen[/color]
   ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
-(1st Party) and:
-    [color=#1b67a5]{EMPLOYEE_NAME}[/color]
+(1-я сторона) и:
+    [color=#1b67a5]{ИМЯ_РАБОТНИКА}[/color]
   ‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾
-(2nd Party).
+(2-я сторона).
 
-[head=3]AGREEMENT TYPE[/head]
-\[X] [bold]Unilateral[/bold] - 1st Party discloses, 2nd Party protects
-\[  ] [bold]Mutual[/bold] - Both parties exchange and protect information
+[head=3]ТИП СОГЛАШЕНИЯ[/head]
+\[X] [bold]Одностороннее[/bold] — 1-я сторона раскрывает информацию, 2-я сторона обеспечивает её защиту
+\[  ] [bold]Взаимное[/bold] — обе стороны обмениваются информацией и обеспечивают её защиту
 
-[head=3]CONFIDENTIAL INFORMATION[/head]
- \[  ] All information shared by disclosing Party
- \[X] Information marked 'Confidential' or 'Classified'
- \[X] Specific categories (check below):
-  - \[X] Research and development data
-  - \[X] Security protocols and access codes
-  - \[X] Command procedures and emergency plans
-  - \[X] Proprietary technology and blueprints
-  - \[X] Personnel records and station operations
-  - \[  ] Other:
+[head=3]КОНФИДЕНЦИАЛЬНАЯ ИНФОРМАЦИЯ[/head]
+ \[  ] Вся информация, предоставленная раскрывающей стороной
+ \[X] Информация с пометкой «Конфиденциально» или «Секретно»
+ \[X] Конкретные категории (отметьте ниже):
+  - \[X] Данные о научных исследованиях и разработках
+  - \[X] Протоколы безопасности и коды доступа
+  - \[X] Процедуры управления и планы действий в чрезвычайных ситуациях
+  - \[X] Запатентованные технологии и чертежи
+  - \[X] Кадровые документы и операционная деятельность станции
+  - \[  ] Прочее:
 
-[head=3]DURATION[/head]
- \[  ] Until information is no longer proprietary
- \[X] Until written release by Nanotrasen Legal
- \[  ] Specific time period:
- \[  ] Other:
+[head=3]СРОК ДЕЙСТВИЯ[/head]
+ \[  ] До тех пор, пока информация не перестанет быть конфиденциальной
+ \[X] До получения письменного разрешения от юридического отдела Nanotrasen
+ \[  ] Конкретный срок:
+ \[  ] Прочее:
 
-[head=3]ENFORCEMENT[/head]
-Violation may result in immediate termination, legal action, and prosecution under corporate law.
+[head=3]ОБЕСПЕЧЕНИЕ ВЫПОЛНЕНИЯ[/head]
+Нарушение может повлечь за собой немедленное увольнение, судебные иски и преследование в соответствии с корпоративным правом.
 
 ══════════════════════════════════════════
 
-[italic]Signatures indicate understanding and acceptance of these terms.[/italic]
+[курсив]Подписи означают понимание и принятие настоящих условий.[/курсив]
 
-Signed: {EMPLOYEE_SIGNATURE}
+Подпись: {ПОДПИСЬ_РАБОТНИКА}
 
-          [mono]OFFICIAL STAMP REQUIRED FOR VALIDATION[/mono]
+          [mono]ДЛЯ ПОДТВЕРЖДЕНИЯ ТРЕБУЕТСЯ ОФИЦИАЛЬНАЯ ПЕЧАТЬ[/mono]
 ══════════════════════════════════════════

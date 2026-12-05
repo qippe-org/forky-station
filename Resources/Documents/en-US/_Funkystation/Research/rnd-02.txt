@@ -1,31 +1,31 @@
-# RND-02 Artifact Log
-[color=#1b67a5]╔══════════════════════════════════════
+# RND-02 Отчёт об артефакте
+[color=#1b67a5]╔═════════════════════════ ═════════════
 ║ [color=#0000]░[/color][color=#6e5bb6]▄▄██[/color][color=#0000]░[/color]   [head=2]NANOTRASEN[/head]
-║ [color=#6e5bb6]▄█▀██[/color][color=#0000]░[/color]   [color=#6e5bb6][head=3]SCIENCE DEPARTMENT[/head][/color]
-║ [color=#6e5bb6]██▄▄▄[/color][color=#0000]░[/color]   [head=3]RND-02 Artifact Log[/head]
-╚══════════════════════════════════════[/color]
+║ [color=#6e5bb6]▄█▀██[/color][color=#0000]░[/color]   [color=#6e5bb6][head=3]НАУЧНЫЙ ОТДЕЛ[/head][/color]
+║ [color=#6e5bb6]██▄▄▄[/color][color=#0000]░[/color]   [head=3]RND-02 Отчёт об артефакте[/head]
+╚══════════ ════════════════════════════[/color]
 
-[bold]Artifact Type:[/bold]
-  [bullet] [check] ○ [italic]Large[/italic]
-  [bullet] [check]  ◦  [italic]Handheld[/italic]
+[bold]Тип артефакта:[/bold]
+  [bullet] [check] ○ [italic]Крупный[/italic]
+  [bullet] [check] ◦ [italic]Портативный[/italic]
 
-[bold]Noteworthy Reactions:[/bold]
-  [bullet] [italic]Node[/italic]: [form]
-  [bullet] [italic]Trigger[/italic]: [form]
-  [bullet] [italic]Reaction[/italic]: [form]
+[bold]Примечательные реакции:[/bold]
+  [bullet] [italic]Узел[/italic]: [form]
+  [bullet] [italic]Спусковой механизм[/italic]: [form]
+  [bullet] [italic]Реакция[/italic]: [form]
 
-  [bullet] [italic]Node[/italic]: [form]
-  [bullet] [italic]Trigger[/italic]: [form]
-  [bullet] [italic]Reaction[/italic]: [form]
+  [bullet] [italic]Узел[/italic]: [form]
+  [bullet] [italic]Триггер[/italic]: [form]
+  [bullet] [italic]Реакция[/italic]: [form]
 
-  [bullet] [italic]Node[/italic]: [form]
-  [bullet] [italic]Trigger[/italic]: [form]
-  [bullet] [italic]Reaction[/italic]: [form]
+  [bullet] [italic]Узел[/italic]: [form]
+  [bullet] [italic]Триггер[/italic]: [form]
+  [bullet] [italic]Реакция[/italic]: [form]
 
-  [bullet] [italic]Node[/italic]: [form]
-  [bullet] [italic]Trigger[/italic]: [form]
-  [bullet] [italic]Reaction[/italic]: [form]
+  [bullet] [italic]Узел[/italic]: [form]
+  [bullet] [italic]Триггер[/italic]: [form]
+  [bullet] [italic]Реакция[/italic]: [form]
 
-  [bullet] [italic]Node[/italic]: [form]
-  [bullet] [italic]Trigger[/italic]: [form]
-  [bullet] [italic]Reaction[/italic]: [form]
+  [bullet] [italic]Узел[/italic]: [form]
+  [bullet] [italic]Триггер[/italic]: [form]
+  [bullet] [italic]Реакция[/italic]: [form]

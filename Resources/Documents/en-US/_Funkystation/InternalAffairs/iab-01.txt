@@ -1,21 +1,21 @@
-# IAB-01 Major SOP Violation Form
+# IAB-01 Форма на существенное нарушение процедур
 [color=#1b67a5]╔══════════════════════════════════════
 ║[color=#ffffff]░░[/color][color=#cfb095]▄█▀█[/color]   [head=2]NANOTRASEN[/head]
-║[color=#ffffff]░[/color][color=#cfb095]▄▀▄█▀   [head=3]INTERNAL AFFAIRS DEPARTMENT[/head][/color]
-║[color=#cfb095]▄▀▀[/color][color=#ffffff]░░░[/color]   [head=3]IAB-01 Major SOP Violation Form[/head]
+║[color=#ffffff]░[/color][color=#cfb095]▄▀▄█▀   [head=3]ОТДЕЛ ВНУТРЕННИХ ДЕЛ[/head][/color]
+║[color=#cfb095]▄▀▀[/color][color=#ffffff]░░░[/color]   [head=3]IAB-01 Форма на существенное нарушение процедур[/head]
 ╚══════════════════════════════════════[/color]
 
-[bold]Offender:[/bold]
-  [bullet] [italic]Individual(s):[/italic] [form]
-  [bullet] [italic]Department:[/italic] [form]
+[bold]Нарушитель:[/bold]
+  [bullet] [italic]Лицо (лица):[/italic] [form]
+  [bullet] [italic]Отдел:[/italic] [form]
 
-[bold]Violated Procedure:[/bold]
+[bold]Нарушенная процедура:[/bold]
   [bullet] [form]
 
-[bold]Violation Details:[/bold]
+[bold]Подробности нарушения:[/bold]
   [bullet] [form]
 
-[bold]Additional Notes:[/bold]
+[bold]Дополнительные примечания:[/bold]
   [bullet] [form]
 
-[bold]Witness:[/bold] [signature]
+[bold]Свидетель:[/bold] [signature]

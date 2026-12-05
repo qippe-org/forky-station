@@ -1,18 +1,18 @@
-# DOC-SRW SEC-02 Search Warrant
-[color=#9b013a]▄▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
+# DOC-SRW SEC-02 Ордер на обыск
+[color=#9b013a]▄▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀ ▀▀▀▀▀▀▀▀▀▀
 █   [color=#0000]░[/color][color=#b5294e]█▄▄█[/color][color=#0000]░[/color]   [head=2][bolditalic]AEGIS Security Consolidated[/bolditalic][/head]
-█   [color=#b5294e]██▄▄██[/color]   [color=#b5294e][head=3]SECURITY DEPARTMENT[/head][/color]
-█   [color=#b5294e]▀█▄▄█▀[/color]   [head=3]DOC-SRW SEC-02 Search Warrant[/head]
-▀▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄[/color]
+█   [color=#b5294e]██▄▄██[/color]   [color=#b5294e][head=3]ОТДЕЛ СЛУЖБЫ БЕЗОПАСНОСТИ[/head][/color]
+█   [color=#b5294e]▀█▄▄█▀[/color]   [head=3]DOC-SRW SEC-02 Ордер на обыск[/head]
+▀▄▄▄▄▄▄▄▄▄▄▄▄ ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄[/color]
 
-[bold]Warrant Target:[/bold] [form]
-[bold]Requesting Officer:[/bold] [signature]
-[bold]Warrant Reason:[/bold]
-  [bullet] [form]
-
-[bold]Access Needed:[/bold]
-  [bullet] [form]
-  [bullet] [form]
+[bold]Объект ордера:[/bold] [form]
+[bold]Сотрудник, подающий запрос:[/bold] [signature]
+[bold]Основание для выдачи ордера:[/bold]
   [bullet] [form]
 
-[bold]Approved by:[/bold] [signature]
+[bold]Необходимый доступ:[/bold]
+  [bullet] [form]
+  [bullet] [form]
+  [bullet] [form]
+
+[bold]Утверждено:[/bold] [signature]
