@@ -1,0 +1,26 @@
+<BoxContainer
+    xmlns="https://spacestation14.io"
+    Orientation="Horizontal"
+    HorizontalExpand="True"
+    SeparationOverride="4">
+    <Label Name="TimeLabel"
+           SizeFlagsStretchRatio="3"
+           HorizontalExpand="True"
+           ClipText="True" />
+    <Label Name="PlayerLabel"
+           SizeFlagsStretchRatio="3"
+           HorizontalExpand="True"
+           ClipText="True" />
+    <Label Name="ResultLabel"
+           SizeFlagsStretchRatio="3"
+           HorizontalExpand="True"
+           ClipText="True" />
+    <Label Name="ServerLabel"
+           SizeFlagsStretchRatio="2"
+           HorizontalExpand="True"
+           ClipText="True" />
+    <Label Name="AddressLabel"
+           SizeFlagsStretchRatio="4"
+           HorizontalExpand="True"
+           ClipText="True" />
+</BoxContainer>

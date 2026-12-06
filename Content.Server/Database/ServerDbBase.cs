@@ -620,6 +620,73 @@ namespace Content.Server.Database
             await db.DbContext.SaveChangesAsync();
         }
 
+        /// <summary>
+        /// Reads connection log entries matching a filter, newest first.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Implemented once here rather than per provider, so sqlite and postgres cannot drift.
+        /// </para>
+        /// <para>
+        /// The result is capped by <see cref="ConnectionLogQuery.Limit"/>. The table grows with
+        /// every connection attempt, so there is deliberately no way to read it unbounded.
+        /// </para>
+        /// </remarks>
+        public async Task<List<ConnectionLogRecord>> GetConnectionLogsAsync(
+            ConnectionLogQuery query,
+            CancellationToken cancel = default)
+        {
+            await using var db = await GetDb(cancel);
+
+            // Declared as IQueryable because the Where calls below return a plain IQueryable,
+            // which will not assign back to the IIncludableQueryable that Include produces.
+            IQueryable<ConnectionLog> logs = db.DbContext.ConnectionLog
+                .AsNoTracking()
+                .Include(p => p.Server)
+                .Include(p => p.BanHits);
+
+            if (query.UserId is { } userId)
+                logs = logs.Where(p => p.UserId == userId.UserId);
+
+            if (!string.IsNullOrWhiteSpace(query.UserNameContains))
+            {
+                // Lowered on both sides because sqlite has no ILIKE and the collation differs per provider.
+                var needle = query.UserNameContains.ToLower();
+                logs = logs.Where(p => p.UserName.ToLower().Contains(needle));
+            }
+
+            if (query.Denied is { } denied)
+                logs = logs.Where(p => p.Denied == denied);
+
+            if (query.From is { } from)
+                logs = logs.Where(p => p.Time >= from);
+
+            if (query.To is { } to)
+                logs = logs.Where(p => p.Time <= to);
+
+            var limit = Math.Max(1, query.Limit);
+
+            var rows = await logs
+                .OrderByDescending(p => p.Time)
+                .ThenByDescending(p => p.Id)
+                .Take(limit)
+                .ToListAsync(cancel);
+
+            return rows.Select(log => new ConnectionLogRecord(
+                log.Id,
+                new NetUserId(log.UserId),
+                log.UserName,
+                // Sqlite hands back DateTimeKind.Unspecified, but every row is written as UTC.
+                DateTime.SpecifyKind(log.Time, DateTimeKind.Utc),
+                log.Address,
+                log.HWId,
+                log.Denied,
+                log.ServerId,
+                log.Server?.Name ?? string.Empty,
+                log.Trust,
+                [.. log.BanHits.Select(hit => hit.BanId)])).ToList();
+        }
+
         #endregion
 
         #region Admin Ranks

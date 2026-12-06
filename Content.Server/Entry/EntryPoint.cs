@@ -1,3 +1,4 @@
+using Content.Server._Qippe.ConnectionLogs;
 using Content.Server._Qippe.ServerStatus;
 using Content.Server._Qippe.Whitelist;
 using Content.Server.Acz;
@@ -83,6 +84,8 @@ namespace Content.Server.Entry
         [Dependency] private PreWrittenDocumentManager _documentManager = default!; // Starlight
         [Dependency] private ServerStatusManager _serverStatusManager = default!;
         [Dependency] private WhitelistApplicationWebhook _whitelistApplicationWebhook = default!;
+        [Dependency] private ConnectionLogWebhook _connectionLogWebhook = default!;
+        [Dependency] private ConnectionLogStatusHandler _connectionLogStatusHandler = default!;
 
         public override void PreInit()
         {
@@ -138,6 +141,7 @@ namespace Content.Server.Entry
             _playTimeTracking.Initialize();
             _watchlistWebhookManager.Initialize();
             _whitelistApplicationWebhook.Initialize();
+            _connectionLogWebhook.Initialize();
             _job.Initialize();
             _rateLimit.Initialize();
             _documentManager.Initialize(); // Starlight
@@ -177,6 +181,7 @@ namespace Content.Server.Entry
             _cvarCtrl.Initialize();
             _feedbackManager.Initialize();
             _serverStatusManager.Initialize();
+            _connectionLogStatusHandler.Initialize();
         }
 
         public override void Update(ModUpdateLevel level, FrameEventArgs frameEventArgs)
@@ -196,6 +201,7 @@ namespace Content.Server.Entry
                     _updateManager.Update();
                     _playTimeTracking.Update();
                     _watchlistWebhookManager.Update();
+                    _connectionLogWebhook.Update();
                     _connection.Update();
                     break;
             }

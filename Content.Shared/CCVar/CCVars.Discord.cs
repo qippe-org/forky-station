@@ -102,6 +102,30 @@ public sealed partial class CCVars
         CVarDef.Create("discord.watchlist_connection_buffer_time", 5f, CVar.SERVERONLY);
 
     /// <summary>
+    ///     URL of the Discord webhook which will relay connection attempts. If left empty, disables the webhook.
+    /// </summary>
+    public static readonly CVarDef<string> DiscordConnectionLogWebhook =
+        CVarDef.Create("discord.connection_log_webhook", string.Empty, CVar.SERVERONLY | CVar.CONFIDENTIAL);
+
+    /// <summary>
+    ///     Only relay rejected connection attempts, not successful ones.
+    /// </summary>
+    /// <remarks>
+    ///     On by default. A busy server produces a constant stream of successful connections, which would
+    ///     bury anything interesting and get the webhook rate limited.
+    /// </remarks>
+    public static readonly CVarDef<bool> DiscordConnectionLogDenialsOnly =
+        CVarDef.Create("discord.connection_log_denials_only", true, CVar.SERVERONLY);
+
+    /// <summary>
+    ///     How long to buffer connection attempts for, in seconds.
+    ///     All attempts within this amount of time from the first one will be batched and sent as a single
+    ///     Discord notification. If zero, always sends a separate notification for each attempt (not recommended).
+    /// </summary>
+    public static readonly CVarDef<float> DiscordConnectionLogBufferTime =
+        CVarDef.Create("discord.connection_log_buffer_time", 30f, CVar.SERVERONLY);
+
+    /// <summary>
     ///     URL of the Discord webhook which will receive station news acticles at the round end.
     ///     If left empty, disables the webhook.
     /// </summary>

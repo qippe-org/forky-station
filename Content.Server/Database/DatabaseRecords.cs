@@ -122,3 +122,69 @@ public sealed record PlayerRecord(
 public sealed record RoundRecord(int Id, DateTimeOffset? StartDate, ServerRecord Server);
 
 public sealed record ServerRecord(int Id, string Name);
+
+/// <summary>
+/// A connection attempt as returned from the database.
+/// </summary>
+/// <remarks>
+/// <para>
+/// Like the rest of this file this is a copy rather than the raw EF entity, because the raw
+/// entity has datetime and address handling that does not survive the trip to the caller.
+/// </para>
+/// <para>
+/// <see cref="Address"/> and <see cref="HwId"/> are personally identifying information. Callers
+/// are responsible for withholding them from anyone who is not allowed to see them.
+/// </para>
+/// </remarks>
+public sealed record ConnectionLogRecord(
+    int Id,
+    NetUserId UserId,
+    string UserName,
+    DateTime Time,
+    IPAddress Address,
+    TypedHwid? HwId,
+    ConnectionDenyReason? Denied,
+    int ServerId,
+    string ServerName,
+    float Trust,
+    ImmutableArray<int> BanHitIds);
+
+/// <summary>
+/// Filter for <see cref="IServerDbManager.GetConnectionLogsAsync"/>.
+/// </summary>
+/// <remarks>
+/// Every field is optional. <see cref="Limit"/> is always applied, because the connection log
+/// table grows with every connection attempt and an unbounded read would be a liability.
+/// </remarks>
+public sealed record ConnectionLogQuery
+{
+    /// <summary>
+    /// Only return attempts from this player.
+    /// </summary>
+    public NetUserId? UserId { get; init; }
+
+    /// <summary>
+    /// Only return attempts whose stored user name contains this, case insensitively.
+    /// </summary>
+    public string? UserNameContains { get; init; }
+
+    /// <summary>
+    /// Only return attempts rejected for this reason.
+    /// </summary>
+    public ConnectionDenyReason? Denied { get; init; }
+
+    /// <summary>
+    /// Lower bound on the attempt time, inclusive.
+    /// </summary>
+    public DateTime? From { get; init; }
+
+    /// <summary>
+    /// Upper bound on the attempt time, inclusive.
+    /// </summary>
+    public DateTime? To { get; init; }
+
+    /// <summary>
+    /// Maximum number of rows to return. Clamped to at least one.
+    /// </summary>
+    public int Limit { get; init; } = 500;
+}

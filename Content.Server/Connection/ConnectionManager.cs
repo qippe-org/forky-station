@@ -8,6 +8,7 @@ using Content.Server.Connection.IPIntel;
 using Content.Server.Database;
 using Content.Server.GameTicking;
 using Content.Server.Preferences.Managers;
+using Content.Server._Qippe.ConnectionLogs;
 using Content.Server._Qippe.Whitelist;
 using Content.Shared.CCVar;
 using Content.Shared.Database;
@@ -66,6 +67,7 @@ namespace Content.Server.Connection
         [Dependency] private IAdminManager _adminManager = default!;
         [Dependency] private IEntityManager _entityManager = default!;
         [Dependency] private WhitelistGateManager _whitelistGate = default!;
+        [Dependency] private ConnectionLogWebhook _connectionLogWebhook = default!;
 
         private GameTicker? _ticker;
 
@@ -153,6 +155,8 @@ namespace Content.Server.Connection
                 if (banHits is { Count: > 0 })
                     await _db.AddServerBanHitsAsync(id, banHits);
 
+                _connectionLogWebhook.ReportConnectionAttempt(e.UserName, reason);
+
                 var properties = new Dictionary<string, object>();
                 if (reason == ConnectionDenyReason.Full)
                     properties["delay"] = _cfg.GetCVar(CCVars.GameServerFullReconnectDelay);
@@ -162,6 +166,8 @@ namespace Content.Server.Connection
             else
             {
                 await _db.AddConnectionLogAsync(userId, e.UserName, addr, hwid, trust, null, serverId);
+
+                _connectionLogWebhook.ReportConnectionAttempt(e.UserName, null);
 
                 if (!ServerPreferencesManager.ShouldStorePrefs(e.AuthType))
                     return;

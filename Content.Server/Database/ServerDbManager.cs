@@ -175,6 +175,17 @@ namespace Content.Server.Database
 
         Task AddServerBanHitsAsync(int connection, IEnumerable<BanDef> bans);
 
+        /// <summary>
+        /// Reads connection log entries matching a filter, newest first.
+        /// </summary>
+        /// <remarks>
+        /// The result is capped by <see cref="ConnectionLogQuery.Limit"/>; the table grows with
+        /// every connection attempt, so it is deliberately impossible to read unbounded.
+        /// </remarks>
+        Task<List<ConnectionLogRecord>> GetConnectionLogsAsync(
+            ConnectionLogQuery query,
+            CancellationToken cancel = default);
+
         #endregion
 
         #region Admin Ranks
@@ -653,6 +664,14 @@ namespace Content.Server.Database
         {
             DbWriteOpsMetric.Inc();
             return RunDbCommand(() => _db.AddServerBanHitsAsync(connection, bans));
+        }
+
+        public Task<List<ConnectionLogRecord>> GetConnectionLogsAsync(
+            ConnectionLogQuery query,
+            CancellationToken cancel = default)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetConnectionLogsAsync(query, cancel));
         }
 
         public Task<Admin?> GetAdminDataForAsync(NetUserId userId, CancellationToken cancel = default)

@@ -1,0 +1,16 @@
+<controls:ConnectionLogsWindow
+    xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client._Qippe.ConnectionLogs"
+    SetSize="1000 560"
+    Title="{Loc connection-log-window-title}">
+    <BoxContainer Orientation="Vertical" VerticalExpand="True">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="6" Margin="4">
+            <Label Text="{Loc connection-log-filter-player}" />
+            <LineEdit Name="PlayerEdit" Access="Public" HorizontalExpand="True" />
+            <OptionButton Name="ReasonOption" Access="Public" />
+            <Button Name="RefreshButton" Access="Public" Text="{Loc connection-log-filter-refresh}" />
+        </BoxContainer>
+        <Label Name="StatusLabel" Access="Public" Margin="4,0,4,4" />
+        <controls:ConnectionLogListControl Name="LogList" Access="Public" VerticalExpand="True" />
+    </BoxContainer>
+</controls:ConnectionLogsWindow>
