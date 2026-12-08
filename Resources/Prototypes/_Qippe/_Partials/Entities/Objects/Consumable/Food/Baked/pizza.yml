@@ -1,0 +1,6 @@
+- type: entity
+  id: FoodPizzaBase
+  components:
+  - type: FoodEffect
+    effects:
+    - FoodEffectMaxHealth

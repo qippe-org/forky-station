@@ -1,0 +1,6 @@
+- type: entity
+  id: FoodFrozenBase
+  components:
+  - type: FoodEffect
+    effects:
+    - FoodEffectCold

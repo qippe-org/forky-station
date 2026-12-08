@@ -41,3 +41,4 @@ public partial class SharedStaminaSystem
         entity.Comp.CritThreshold = ev.ThresholdValue * ev.Modifier;
     }
 }
+

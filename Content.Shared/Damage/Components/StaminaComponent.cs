@@ -27,6 +27,13 @@ public sealed partial class StaminaComponent : Component
     public float Decay = 3f;
 
     /// <summary>
+    /// The authored stamina regeneration, before any status effect bonuses are applied.
+    /// Used to recompute <see cref="Decay"/> without compounding bonuses.
+    /// </summary>
+    [DataField, AutoNetworkedField]
+    public float BaseDecay = 3f;
+
+    /// <summary>
     /// How much time after receiving damage until stamina starts decreasing.
     /// </summary>
     [ViewVariables(VVAccess.ReadWrite), DataField, AutoNetworkedField]

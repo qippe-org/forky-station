@@ -1,0 +1,6 @@
+- type: entity
+  id: FoodBowlBase
+  components:
+  - type: FoodEffect
+    effects:
+    - FoodEffectWarm

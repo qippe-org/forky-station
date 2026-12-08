@@ -1,0 +1,159 @@
+# Effect prototypes applied by FoodEffectComponent.
+# Reusable: reference the id from any food's `effects` list.
+
+- type: entityEffect
+  id: FoodEffectNumbing
+  guidebookText: food-effect-numbing-guidebook
+  effects:
+  - !type:ModifyStatusEffect
+    effectProto: StatusEffectPainNumbness
+    time: 5
+    type: Add
+  - !type:PopupMessage
+    messages:
+    - food-effect-numbing-popup
+
+- type: entityEffect
+  id: FoodEffectEnergized
+  guidebookText: food-effect-energized-guidebook
+  effects:
+  - !type:ModifyStatusEffect
+    effectProto: StatusEffectFoodEnergized
+    time: 120
+    type: Add
+  - !type:PopupMessage
+    messages:
+    - food-effect-energized-popup
+
+- type: entityEffect
+  id: FoodEffectEnergizedPlus
+  guidebookText: food-effect-energized-plus-guidebook
+  effects:
+  - !type:ModifyStatusEffect
+    effectProto: StatusEffectFoodEnergizedPlus
+    time: 120
+    type: Add
+  - !type:PopupMessage
+    messages:
+    - food-effect-energized-plus-popup
+
+- type: entityEffect
+  id: FoodEffectRefreshed
+  guidebookText: food-effect-refreshed-guidebook
+  effects:
+  - !type:ModifyStatusEffect
+    effectProto: StatusEffectFoodRefreshed
+    time: 120
+    type: Add
+  - !type:PopupMessage
+    messages:
+    - food-effect-refreshed-popup
+
+- type: entityEffect
+  id: FoodEffectRefreshedPlus
+  guidebookText: food-effect-refreshed-plus-guidebook
+  effects:
+  - !type:ModifyStatusEffect
+    effectProto: StatusEffectFoodRefreshedPlus
+    time: 120
+    type: Add
+  - !type:PopupMessage
+    messages:
+    - food-effect-refreshed-plus-popup
+
+- type: entityEffect
+  id: FoodEffectWarm
+  guidebookText: food-effect-warm-guidebook
+  effects:
+  - !type:ModifyStatusEffect
+    effectProto: StatusEffectFoodWarm
+    time: 120
+    type: Add
+  - !type:PopupMessage
+    messages:
+    - food-effect-warm-popup
+
+- type: entityEffect
+  id: FoodEffectCold
+  guidebookText: food-effect-cold-guidebook
+  effects:
+  - !type:ModifyStatusEffect
+    effectProto: StatusEffectFoodCold
+    time: 120
+    type: Add
+  - !type:PopupMessage
+    messages:
+    - food-effect-cold-popup
+
+- type: entityEffect
+  id: FoodEffectHealing
+  guidebookText: food-effect-healing-guidebook
+  effects:
+  - !type:ModifyStatusEffect
+    effectProto: StatusEffectFoodHealing
+    time: 120
+    type: Add
+  - !type:PopupMessage
+    messages:
+    - food-effect-healing-popup
+
+- type: entityEffect
+  id: FoodEffectDamage
+  guidebookText: food-effect-damage-guidebook
+  effects:
+  - !type:ModifyStatusEffect
+    effectProto: StatusEffectFoodDamage
+    time: 120
+    type: Add
+  - !type:PopupMessage
+    messages:
+    - food-effect-damage-popup
+
+- type: entityEffect
+  id: FoodEffectMaxHealth
+  guidebookText: food-effect-max-health-guidebook
+  effects:
+  - !type:ModifyStatusEffect
+    effectProto: StatusEffectFoodMaxHealth
+    time: 120
+    type: Add
+  - !type:PopupMessage
+    messages:
+    - food-effect-max-health-popup
+
+- type: entityEffect
+  id: FoodEffectMaxHealthPlus
+  guidebookText: food-effect-max-health-plus-guidebook
+  effects:
+  - !type:ModifyStatusEffect
+    effectProto: StatusEffectFoodMaxHealthPlus
+    time: 120
+    type: Add
+  - !type:PopupMessage
+    messages:
+    - food-effect-max-health-plus-popup
+
+- type: entityEffect
+  id: FoodEffectMaxHealthPlusPlus
+  guidebookText: food-effect-max-health-plus-plus-guidebook
+  effects:
+  - !type:ModifyStatusEffect
+    effectProto: StatusEffectFoodMaxHealthPlusPlus
+    time: 120
+    type: Add
+  - !type:PopupMessage
+    messages:
+    - food-effect-max-health-plus-plus-popup
+
+- type: entityEffect
+  id: FoodEffectRadWick
+  guidebookText: food-effect-rad-wick-guidebook
+  effects:
+  - !type:ModifyStatusEffect
+    effectProto: StatusEffectFoodRadWick
+    time: 120
+    type: Add
+  - !type:PopupMessage
+    messages:
+    - food-effect-rad-wick-popup
+

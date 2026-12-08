@@ -330,6 +330,35 @@ public sealed partial class MobThresholdSystem : EntitySystem
         UpdateAlerts(target, mobState.CurrentState, threshold, damageable);
     }
 
+    /// <summary>
+    /// Shifts every threshold that represents a non-alive state by <paramref name="delta"/>.
+    /// </summary>
+    /// <remarks>
+    /// Used to temporarily raise an entity's maximum health while keeping the authored threshold
+    /// layout intact. The Alive threshold is left untouched, since it is authored as 0 and moving it
+    /// would stop low damage values from matching any threshold.
+    /// </remarks>
+    /// <param name="target">Target Entity</param>
+    /// <param name="delta">Amount to add to each non-alive threshold. Negative values lower them.</param>
+    /// <param name="threshold">MobThreshold Component owned by the target</param>
+    public void ShiftMobStateThresholds(EntityUid target, FixedPoint2 delta,
+        MobThresholdsComponent? threshold = null)
+    {
+        if (!Resolve(target, ref threshold) || delta == FixedPoint2.Zero)
+            return;
+
+        // Rebuild rather than mutate in place, since the keys are what we are changing.
+        var shifted = new SortedDictionary<FixedPoint2, MobState>();
+        foreach (var (damage, state) in threshold.Thresholds)
+        {
+            shifted[state == MobState.Alive ? damage : damage + delta] = state;
+        }
+
+        threshold.Thresholds = shifted;
+        Dirty(target, threshold);
+        VerifyThresholds(target, threshold);
+    }
+
     public void SetAllowRevives(EntityUid uid, bool val, MobThresholdsComponent? component = null)
     {
         if (!Resolve(uid, ref component, false))

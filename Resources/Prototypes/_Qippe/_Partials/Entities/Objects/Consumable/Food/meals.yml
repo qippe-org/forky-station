@@ -1,0 +1,6 @@
+- type: entity
+  id: FoodMealBase
+  components:
+  - type: FoodEffect
+    effects:
+    - FoodEffectEnergizedPlus

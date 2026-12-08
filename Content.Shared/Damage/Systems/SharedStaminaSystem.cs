@@ -112,6 +112,8 @@ public abstract partial class SharedStaminaSystem : EntitySystem
     {
         // Set the base threshold here since ModifiedCritThreshold can't be modified via yaml.
         entity.Comp.CritThreshold = entity.Comp.BaseCritThreshold;
+        // Remember the authored regeneration so status effect bonuses can be recomputed.
+        entity.Comp.BaseDecay = entity.Comp.Decay;
 
         UpdateStaminaVisuals(entity);
     }

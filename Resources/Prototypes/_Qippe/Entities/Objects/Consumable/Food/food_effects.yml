@@ -1,0 +1,49 @@
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedMysteryMuffin
+  name: mystery muffin
+  description: It hums faintly and smells of ozone. Probably fine.
+  components:
+  - type: Sprite
+    sprite: Objects/Consumable/Food/Baked/misc.rsi
+    state: muffin
+  - type: FlavorProfile
+    flavors:
+    - sweet
+  - type: FoodEffect
+    chance: 0.5
+    effects:
+    - FoodEffectNumbing
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedEnergizingMuffin
+  name: energizing muffin
+  description: Packed with enough caffeine to keep a whole department moving.
+  components:
+  - type: Sprite
+    sprite: Objects/Consumable/Food/Baked/misc.rsi
+    state: muffin
+  - type: FlavorProfile
+    flavors:
+    - sweet
+  - type: FoodEffect
+    effects:
+    - FoodEffectEnergized
+
+- type: entity
+  parent: FoodBakedBase
+  id: FoodBakedRefreshingMuffin
+  name: refreshing muffin
+  description: Light, cool, and oddly hydrating for something baked.
+  components:
+  - type: Sprite
+    sprite: Objects/Consumable/Food/Baked/misc.rsi
+    state: muffin
+  - type: FlavorProfile
+    flavors:
+    - sweet
+  - type: FoodEffect
+    effects:
+    - FoodEffectRefreshed
+

@@ -1,0 +1,6 @@
+- type: entity
+  id: FoodCakeBase
+  components:
+  - type: FoodEffect
+    effects:
+    - FoodEffectRefreshed
