@@ -1,0 +1,91 @@
+// Frosted-glass backdrop blur for in-game UI.
+//
+// Inspired by "Vibrancy Backdrop - Blurred/Frosted Canvas Items" by Calfur
+// (https://godotshaders.com/shader/vibrancy-backdrop-blurred-frosted-canvas-items/). License: CC0.
+//
+// Differences from the original, which was a Godot `canvas_item` shader:
+//  * The original blurs by sampling a mipmap chain with `textureLod(SCREEN_UV, blur_lod)`. RobustToolbox
+//    allocates the overlay screen texture with a single mip level (Clyde.CopyScreenTexture) and never
+//    calls GenerateMipmap, so `textureLod` would silently return a sharp image here. The blur is
+//    therefore done with explicit taps, in the same style as RobustToolbox's own light-blur.swsl.
+//  * RobustToolbox has no per-control ShaderMaterial. This is drawn as one fullscreen quad by
+//    UiBackdropOverlay, so there is no COLOR to mix against; `tint` blends the original world back
+//    over the blur instead of the original's per-item background alpha.
+//  * SCREEN_UV does not exist in RobustToolbox. UV comes from the drawn quad, which is sized to the
+//    viewport, so UV already covers 0..1 across the screen.
+//  * A separable two-pass blur needs an intermediate render target, which content code cannot
+//    allocate from inside an overlay. A golden-spiral tap pattern gives an isotropic blur in a
+//    single pass instead.
+
+// Offsets are built as (spiral * radius * SCREEN_PIXEL_SIZE), which makes the blur circular rather
+// than elliptical on non-square viewports. SCREEN_PIXEL_SIZE is RobustToolbox's builtin 1/screenSize, so it
+// needs no custom uniform.
+
+// Blur radius in screen pixels. Driven by the ui.backdrop_blur_strength CVar.
+uniform highp float strength = 1.0;
+
+// How much of the unblurred world is mixed back in. 0 = fully blurred, 1 = untouched.
+uniform highp float tint = 0.35;
+
+// How far the blur has accumulated, 0 (none) to 1 (full). Animated by UiBackdropOverlay so the effect
+// fades in when a window opens and back out when the last one closes.
+uniform highp float amount = 1.0;
+
+// Declared explicitly rather than relying on a builtin, matching chromatic_aberration.swsl. RobustToolbox
+// binds this through SetParameter("SCREEN_TEXTURE", ...) and it is only meaningful in the fragment
+// stage, but it has to be declared here for the vertex stage to compile as well.
+uniform sampler2D SCREEN_TEXTURE;
+
+// Tap count. Each tap is one texture fetch, so this is the whole cost of the effect.
+const highp int TAPS = 12;
+
+// Golden angle, which spreads successive spiral samples without banding.
+const highp float GOLDEN_ANGLE = 2.39996323;
+
+// Base spread in pixels before the strength multiplier.
+const highp float BASE_RADIUS = 8.0;
+
+highp vec4 blur(highp vec2 uv, highp float radius)
+{
+    // The centre tap is weighted like the innermost spiral sample so the kernel stays normalised.
+    highp vec4 sum = texture(SCREEN_TEXTURE, uv);
+    highp float total = 1.0;
+
+    highp float r = 1.0;
+    highp float angle = 0.0;
+
+    for (int i = 0; i < TAPS; i++)
+    {
+        // Vogel disc: r += 1/r walks outward while the angle turns by the golden angle, so the
+        // samples cover the disc evenly instead of clumping into rings.
+        r += 1.0 / r;
+        angle += GOLDEN_ANGLE;
+
+        highp vec2 offset = vec2(cos(angle), sin(angle)) * r * radius * SCREEN_PIXEL_SIZE;
+
+        // Gaussian-ish falloff so outer taps contribute less and no hard edge shows at the rim.
+        highp float weight = exp(-(r * r) / 12.0);
+
+        sum += texture(SCREEN_TEXTURE, uv + offset) * weight;
+        total += weight;
+    }
+
+    return sum / total;
+}
+
+void fragment()
+{
+    highp vec4 blurred = blur(UV, BASE_RADIUS * strength);
+    highp vec4 original = texture(SCREEN_TEXTURE, UV);
+
+    // tint and amount act on the same axis but mean different things, so they are folded into one mix
+    // factor: tint is the user's standing preference for how sharp the backdrop stays, amount is the
+    // per-frame fade. At amount = 0 this collapses to the untouched world, which is what makes the
+    // fade-out invisible rather than a pop.
+    highp float visibility = amount * (1.0 - tint);
+
+    // Alpha is forced to 1 so the quad fully replaces the pixels beneath it instead of blending with
+    // them a second time.
+    COLOR = vec4(mix(original.rgb, blurred.rgb, visibility), 1.0);
+}
+

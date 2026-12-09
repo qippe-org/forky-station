@@ -99,6 +99,18 @@ public sealed partial class GraphicsTab : Control
         Control.AddOptionPercentSlider(QVars.ChromaticAberrationIntensity, ChromaticAberrationIntensitySlider, 0.1f, 5f);
         Control.AddOptionPercentSlider(QVars.ChromaticAberrationThreshold, ChromaticAberrationThresholdSlider, 0.1f, 5f);
 
+        // Frosted-glass backdrop behind windows.
+        Control.AddOptionCheckBox(QVars.UiBackdropBlurEnabled, UiBackdropCheckBox);
+        Control.AddOptionPercentSlider(QVars.UiBackdropBlurStrength, UiBackdropStrengthSlider, 0.1f, 4f);
+        Control.AddOptionPercentSlider(QVars.UiBackdropTint, UiBackdropTintSlider);
+        // Panel transparency only takes effect on restart, because stylesheets are built once at
+        // startup. Raising it shows more of the backdrop.
+        Control.AddOptionPercentSlider(QVars.UiBackdropPanelTransparency, UiBackdropPanelTransparencySlider);
+        // Fade durations are stored in seconds. 0 makes the corresponding transition instant, and 1.5s
+        // is slow enough to be an obvious effect, so that is the slider's top end.
+        Control.AddOptionPercentSlider(QVars.UiBackdropFadeIn, UiBackdropFadeInSlider, 0f, 1.5f);
+        Control.AddOptionPercentSlider(QVars.UiBackdropFadeOut, UiBackdropFadeOutSlider, 0f, 1.5f);
+
         Control.Initialize();
 
         _cfg.OnValueChanged(CCVars.ViewportMinimumWidth, _ => UpdateViewportWidthRange());

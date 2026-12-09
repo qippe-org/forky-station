@@ -58,6 +58,16 @@
                 <ui:OptionSlider Name="ChromaticAberrationIntensitySlider" Title="{Loc 'ui-options-ca-intensity'}"/>
                 <ui:OptionSlider Name="ChromaticAberrationThresholdSlider" Title="{Loc 'ui-options-ca-threshold'}"/>
 
+                <!-- UI backdrop -->
+                <Label Text="{Loc 'ui-options-backdrop-label'}" StyleClasses="LabelKeyText"/>
+                <Label Text="{Loc 'ui-options-backdrop-subtext-label'}" StyleClasses="LabelSubText"/>
+                <CheckBox Name="UiBackdropCheckBox" Text="{Loc 'ui-options-backdrop-enable'}"/>
+                <ui:OptionSlider Name="UiBackdropStrengthSlider" Title="{Loc 'ui-options-backdrop-strength'}"/>
+                <ui:OptionSlider Name="UiBackdropTintSlider" Title="{Loc 'ui-options-backdrop-tint'}"/>
+                <ui:OptionSlider Name="UiBackdropPanelTransparencySlider" Title="{Loc 'ui-options-backdrop-panel-transparency'}"/>
+                <ui:OptionSlider Name="UiBackdropFadeInSlider" Title="{Loc 'ui-options-backdrop-fade-in'}"/>
+                <ui:OptionSlider Name="UiBackdropFadeOutSlider" Title="{Loc 'ui-options-backdrop-fade-out'}"/>
+
                 <!-- Misc -->
                 <Label Text="{Loc 'ui-options-misc-label'}" StyleClasses="LabelKeyText"/>
                 <CheckBox Name="FpsCounterCheckBox" Text="{Loc 'ui-options-fps-counter'}" />

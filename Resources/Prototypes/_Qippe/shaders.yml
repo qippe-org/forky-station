@@ -23,6 +23,22 @@
   kind: source
   path: "/Textures/_Qippe/Shaders/chromatic_aberration.swsl"
 
+# Frosted-glass backdrop blur drawn behind in-game UI.
+#
+# Shader: "Vibrancy Backdrop - Blurred/Frosted Canvas Items" by Calfur
+# (https://godotshaders.com/shader/vibrancy-backdrop-blurred-frosted-canvas-items/). License: CC0.
+#
+# Defaults here are the same as the shader's own defaults; the client overlay overrides them from
+# CVars every frame, so these only matter for other consumers of the prototype.
+- type: shader
+  id: UiBackdropBlur
+  kind: source
+  path: "/Textures/_Qippe/Shaders/ui_backdrop_blur.swsl"
+  params:
+    strength: 1.0
+    tint: 0.35
+    amount: 1.0
+
 # Space background parallax shader prototype.
 #
 # Shader: "Space background shader" by Caaz (https://godotshaders.com/shader/space-background-shader/),

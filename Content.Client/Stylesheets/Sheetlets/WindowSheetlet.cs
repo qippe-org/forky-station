@@ -4,6 +4,7 @@ using Content.Client.Stylesheets.Palette;
 using Content.Client.Stylesheets.SheetletConfigs;
 using Content.Client.Stylesheets.Stylesheets;
 using Content.Client.UserInterface.Controls;
+using Content.Shared._Qippe.QVars;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -41,6 +42,13 @@ public sealed class WindowSheetlet<T> : Sheetlet<T>
         {
             Texture = sheet.GetTextureOr(windowCfg.WindowBackgroundPath, NanotrasenStylesheet.TextureRoot),
         };
+        // Let the backdrop blur show through window panels.
+        // The CVar is a transparency (0 = opaque), so it maps straight onto the stylebox's alpha. It is
+        // a client option so downstreams (and players) can get the opaque upstream panels back by
+        // setting ui.backdrop_panel_transparency to 0. Stylesheets are built once at startup, so
+        // changing this at runtime needs a restart.
+        var panelAlpha = 1f - Math.Clamp(Cfg.GetCVar(QVars.UiBackdropPanelTransparency), 0f, 1f);
+        backgroundBox.Modulate = new Color(1f, 1f, 1f, panelAlpha);
         backgroundBox.SetPatchMargin(StyleBox.Margin.Horizontal | StyleBox.Margin.Bottom, 2);
         backgroundBox.SetExpandMargin(StyleBox.Margin.Horizontal | StyleBox.Margin.Bottom, 2);
         var borderedBackgroundBox = new StyleBoxTexture
