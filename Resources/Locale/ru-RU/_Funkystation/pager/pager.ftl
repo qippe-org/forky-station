@@ -27,8 +27,6 @@ pager-window-log-line-coded = [ { $sender } : { $code } ]
 pager-flavor-left = Телекоммуникации станции
 pager-flavor-right = v1.4
 
-loadout-group-pager = Пейджер
-
 signal-port-name-pager-sender = На полученном вызове
 signal-port-description-pager-sender = Передает сигнал при каждом получении пейджером вызова.
 
