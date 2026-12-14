@@ -1068,6 +1068,118 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
             return await db.DbContext.AdminLog.CountAsync(log => log.RoundId == round);
         }
 
+        /// <summary>
+        /// Counts the admin logs that <see cref="PruneAdminLogsAsync"/> would delete, without deleting them.
+        /// </summary>
+        /// <remarks>
+        /// Backs the dry run of the prune command, so an admin can see the size of a sweep before
+        /// committing to it.
+        /// </remarks>
+        public async Task<(int Rounds, int Logs)> CountPrunableAdminLogsAsync(
+            DateTime cutoff,
+            int excludeRoundId,
+            CancellationToken cancel = default)
+        {
+            await using var db = await GetDb(cancel);
+
+            var rounds = await db.DbContext.Round
+                .AsNoTracking()
+                .Where(r => r.StartDate < cutoff && r.Id != excludeRoundId)
+                .Select(r => r.Id)
+                .ToListAsync(cancel);
+
+            if (rounds.Count == 0)
+                return (0, 0);
+
+            var logs = await db.DbContext.AdminLog
+                .AsNoTracking()
+                .CountAsync(log => rounds.Contains(log.RoundId), cancel);
+
+            return (rounds.Count, logs);
+        }
+
+        /// <summary>
+        /// Deletes admin logs belonging to rounds that started before <paramref name="cutoff"/>.
+        /// </summary>
+        /// <remarks>
+        /// <para>
+        /// Only <c>admin_log</c> rows are removed, never <c>round</c> rows. Several tables reference
+        /// a round without a cascade (admin notes, watchlists and messages all have a nullable
+        /// <c>round_id</c> with <c>NO ACTION</c>), so deleting a round row would either fail outright
+        /// or, if those keys were nulled first, strip the round attribution from permanent moderation
+        /// records. Leaving the round rows in place keeps this sweep unable to violate a foreign key.
+        /// </para>
+        /// <para>
+        /// The round rows surviving is also why the loop carries a cursor: without it the same
+        /// batches would be selected on every pass, zero logs would be deleted, and the sweep would
+        /// never terminate.
+        /// </para>
+        /// </remarks>
+        /// <param name="cutoff">Rounds that started before this instant are eligible.</param>
+        /// <param name="excludeRoundId">A round that must never be pruned, normally the current one.</param>
+        /// <param name="batchSize">Rounds to process per statement.</param>
+        /// <returns>The number of rounds and log entries deleted.</returns>
+        public async Task<(int Rounds, int Logs)> PruneAdminLogsAsync(
+            DateTime cutoff,
+            int excludeRoundId,
+            int batchSize,
+            CancellationToken cancel = default)
+        {
+            await using var db = await GetDb(cancel);
+
+            var rounds = 0;
+            var logs = 0;
+            var size = Math.Max(1, batchSize);
+            var cursor = 0;
+
+            while (true)
+            {
+                cancel.ThrowIfCancellationRequested();
+
+                var roundIds = await db.DbContext.Round
+                    .AsNoTracking()
+                    .Where(r => r.StartDate < cutoff && r.Id != excludeRoundId && r.Id > cursor)
+                    .OrderBy(r => r.Id)
+                    .Select(r => r.Id)
+                    .Take(size)
+                    .ToListAsync(cancel);
+
+                if (roundIds.Count == 0)
+                    break;
+
+                var next = roundIds[^1];
+
+                // The cursor must strictly advance. Round rows are never deleted, so a cursor that
+                // fails to move would re-select this same batch forever; bail out rather than hang
+                // the server on a bug.
+                if (next <= cursor)
+                {
+                    _opsLog.Error(
+                        $"Admin log pruning stopped early: round cursor did not advance past {cursor}.");
+                    break;
+                }
+
+                cursor = next;
+
+                // Deleted explicitly rather than left to the cascade, so sqlite and postgres cannot
+                // disagree about whether the player rows went with their logs.
+                await db.DbContext.AdminLogPlayer
+                    .Where(player => roundIds.Contains(player.RoundId))
+                    .ExecuteDeleteAsync(cancel);
+
+                logs += await db.DbContext.AdminLog
+                    .Where(log => roundIds.Contains(log.RoundId))
+                    .ExecuteDeleteAsync(cancel);
+
+                rounds += roundIds.Count;
+            }
+
+            if (rounds > 0)
+                _opsLog.Debug($"Pruned {logs} admin logs from {rounds} rounds older than {cutoff:u}.");
+
+            return (rounds, logs);
+        }
+
         #endregion
 
         #region Whitelist

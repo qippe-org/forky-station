@@ -1,4 +1,5 @@
 using Content.Server._Qippe.ConnectionLogs;
+using Content.Server._Qippe.LogPruning;
 using Content.Server._Qippe.ServerStatus;
 using Content.Server._Qippe.Whitelist;
 using Content.Server.Acz;
@@ -86,6 +87,7 @@ namespace Content.Server.Entry
         [Dependency] private WhitelistApplicationWebhook _whitelistApplicationWebhook = default!;
         [Dependency] private ConnectionLogWebhook _connectionLogWebhook = default!;
         [Dependency] private ConnectionLogStatusHandler _connectionLogStatusHandler = default!;
+        [Dependency] private LogPruningManager _logPruningManager = default!;
 
         public override void PreInit()
         {
@@ -182,6 +184,7 @@ namespace Content.Server.Entry
             _feedbackManager.Initialize();
             _serverStatusManager.Initialize();
             _connectionLogStatusHandler.Initialize();
+            _logPruningManager.Initialize();
         }
 
         public override void Update(ModUpdateLevel level, FrameEventArgs frameEventArgs)
@@ -202,6 +205,7 @@ namespace Content.Server.Entry
                     _playTimeTracking.Update();
                     _watchlistWebhookManager.Update();
                     _connectionLogWebhook.Update();
+                    _logPruningManager.Update();
                     _connection.Update();
                     break;
             }

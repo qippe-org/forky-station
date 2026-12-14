@@ -231,6 +231,27 @@ namespace Content.Server.Database
         IAsyncEnumerable<JsonDocument> GetAdminLogsJson(LogFilter? filter = null);
         Task<int> CountAdminLogs(int round);
 
+        /// <summary>
+        /// Counts the admin logs that <see cref="PruneAdminLogsAsync"/> would delete, without deleting them.
+        /// </summary>
+        Task<(int Rounds, int Logs)> CountPrunableAdminLogsAsync(
+            DateTime cutoff,
+            int excludeRoundId,
+            CancellationToken cancel = default);
+
+        /// <summary>
+        /// Deletes admin logs belonging to rounds that started before <paramref name="cutoff"/>.
+        /// </summary>
+        /// <remarks>
+        /// Round rows themselves are left in place; see the implementation for why. Returns the
+        /// number of rounds and log entries deleted.
+        /// </remarks>
+        Task<(int Rounds, int Logs)> PruneAdminLogsAsync(
+            DateTime cutoff,
+            int excludeRoundId,
+            int batchSize,
+            CancellationToken cancel = default);
+
         #endregion
 
         #region Whitelist
@@ -792,6 +813,25 @@ namespace Content.Server.Database
         {
             DbReadOpsMetric.Inc();
             return RunDbCommand(() => _db.CountAdminLogs(round));
+        }
+
+        public Task<(int Rounds, int Logs)> CountPrunableAdminLogsAsync(
+            DateTime cutoff,
+            int excludeRoundId,
+            CancellationToken cancel = default)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.CountPrunableAdminLogsAsync(cutoff, excludeRoundId, cancel));
+        }
+
+        public Task<(int Rounds, int Logs)> PruneAdminLogsAsync(
+            DateTime cutoff,
+            int excludeRoundId,
+            int batchSize,
+            CancellationToken cancel = default)
+        {
+            DbWriteOpsMetric.Inc();
+            return RunDbCommand(() => _db.PruneAdminLogsAsync(cutoff, excludeRoundId, batchSize, cancel));
         }
 
         public Task<bool> GetWhitelistStatusAsync(NetUserId player)

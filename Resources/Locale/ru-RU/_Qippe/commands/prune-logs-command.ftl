@@ -1,0 +1,11 @@
+cmd-prunelogs-desc = Удаляет логи администрации, принадлежащие раундам старше указанного числа дней.
+cmd-prunelogs-help = Использование: prunelogs [confirm] [дни]
+cmd-prunelogs-hint = Введите "confirm", чтобы действительно удалить
+cmd-prunelogs-hint-days = Сколько дней хранить
+cmd-prunelogs-usage = Использование: prunelogs [confirm] [дни]
+cmd-prunelogs-dry-run = Записей логов администрации: { $logs }, раундов: { $rounds }, старше { $days } дней. Ничего не удалено.
+cmd-prunelogs-confirm-hint = Выполните "prunelogs confirm { $days }", чтобы удалить их. Это действие необратимо.
+cmd-prunelogs-done = Удалено записей логов администрации: { $logs }, раундов: { $rounds }, старше { $days } дней.
+cmd-prunelogs-busy = Удаление уже выполняется, либо не запустилось. Повторите попытку позже.
+cmd-prunelogs-no-days = Число дней не указано, а logs.prune_admin_log_days не задан. Укажите число дней.
+cmd-prunelogs-bad-days = Число дней должно быть положительным целым.

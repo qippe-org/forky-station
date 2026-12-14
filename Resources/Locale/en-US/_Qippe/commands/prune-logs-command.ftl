@@ -1,0 +1,11 @@
+cmd-prunelogs-desc = Deletes admin logs belonging to rounds older than the given number of days.
+cmd-prunelogs-help = Usage: prunelogs [confirm] [days]
+cmd-prunelogs-hint = Type "confirm" to actually delete
+cmd-prunelogs-hint-days = Number of days to keep
+cmd-prunelogs-usage = Usage: prunelogs [confirm] [days]
+cmd-prunelogs-dry-run = { $logs } admin log entries from { $rounds } rounds are older than { $days } days. Nothing has been deleted.
+cmd-prunelogs-confirm-hint = Run "prunelogs confirm { $days }" to delete them. This cannot be undone.
+cmd-prunelogs-done = Deleted { $logs } admin log entries from { $rounds } rounds older than { $days } days.
+cmd-prunelogs-busy = A pruning sweep is already running, or the sweep did not start. Try again shortly.
+cmd-prunelogs-no-days = No day count given and logs.prune_admin_log_days is not set. Specify a number of days.
+cmd-prunelogs-bad-days = The number of days must be a positive integer.

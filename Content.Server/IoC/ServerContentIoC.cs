@@ -35,6 +35,7 @@ using Content.Shared.IoC;
 using Content.Shared.Players.PlayTimeTracking;
 using Content.Shared.Players.RateLimiting;
 using Content.Server._Qippe.ConnectionLogs;
+using Content.Server._Qippe.LogPruning;
 using Content.Server._Qippe.ServerStatus;
 using QippeWhitelistManager = Content.Server._Qippe.Whitelist.WhitelistManager;
 using WhitelistGateManager = Content.Server._Qippe.Whitelist.WhitelistGateManager;
@@ -100,5 +101,6 @@ internal static class ServerContentIoC
         deps.Register<ServerStatusManager>();
         deps.Register<ConnectionLogWebhook>();
         deps.Register<ConnectionLogStatusHandler>();
+        deps.Register<LogPruningManager>();
     }
 }
