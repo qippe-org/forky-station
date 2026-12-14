@@ -183,7 +183,7 @@ void fragment()
 
     // Rotate about the viewport centre, matching the rotation the quad gets from the camera.
     highp vec2 half_size = 0.5 / SCREEN_PIXEL_SIZE;
-    highp float sr = sin(rotation);
+    highp float sr = -sin(rotation);
     highp float cr = cos(rotation);
     highp vec2 rel = star_coord - half_size;
     star_coord = vec2(rel.x * cr - rel.y * sr, rel.x * sr + rel.y * cr) + half_size;
