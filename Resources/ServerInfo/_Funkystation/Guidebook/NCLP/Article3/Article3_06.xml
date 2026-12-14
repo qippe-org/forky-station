@@ -1,59 +1,59 @@
 <Document>
-    # Medical
+    # Медицинский отдел
 
-    ## Chemists are to:
+    ## Химики обязаны:
 
-        1. Ensure that the medical bay is stocked with chemicals capable of treating brute, burn, asphyxiation, bloodloss, and toxin damage.
-            - a. Chemists are to prioritize this above all other activities while working.
+        1. Обеспечивать наличие в медблоке химических веществ, способных лечить ушибы, ожоги, удушье, потерю крови и токсинный урон.
+            - a. Химики обязаны ставить это выше всех других занятий во время работы.
 
-        2. Receive approval from the Chief Medical Officer before creating any mixes intended to treat more than one type of damage.
+        2. Получать одобрение главного врача перед созданием любых смесей, предназначенных для лечения более одного типа урона.
 
-        3. Report any strange, unusual, or unknown chemicals they create or receive to the Chief Medical Officer.
+        3. Сообщать главному врачу о любых странных, необычных или неизвестных химических веществах, которые они создают или получают.
 
-        4. Ensure the Chemistry laboratory and all equipment in use complies with NanoTrasen Cleanliness Regulations.
+        4. Обеспечивать соответствие химической лаборатории и всего используемого оборудования Правилам чистоты компании NanoTrasen.
 
-        5. Charge non-Medical personnel scrip for chemicals made in the Chemistry laboratory.
+        5. Брать с персонала, не входящего в медицинский отдел, скрипы за химические вещества, созданные в химической лаборатории.
 
-            - a. Chemists are to not provide the crew with chemicals that are toxic, flammable, water-reactive, strange/unusual/unknown under Chemist SOP § 3, or otherwise hazardous, unless they are for bounties.
-            - b. Chemists are to use pricing standards determined by the Chief Medical Officer, if any.
-            - c. Chemists are to use their own discretion for pricing products if no standard has been set.
+            - a. Химики не должны предоставлять экипажу химические вещества, которые являются токсичными, легковоспламеняющимися, реагирующими с водой, странными/необычными/неизвестными согласно СРП химика § 3 или иным образом опасными, если они не предназначены для наградных заказов.
+            - b. Химики обязаны использовать стандарты ценообразования, установленные главным врачом, если таковые имеются.
+            - c. Химики обязаны действовать по своему усмотрению при ценообразовании на продукцию, если стандарт не установлен.
 
-    ## Medical Doctors/Medical Interns are to:
+    ## Врачи/интерны обязаны:
 
-        1. Treat all patients admitted to the Medical bay.
-            - a. Medical Doctors and Medical Interns are not permitted to leave the Medical department while there are untreated patients.
-            - b. Medical Doctors and Medical Interns are not required to treat patients who are actively and intentionally harming themselves.
-            - c. In a mass-casualty incident, Medical Doctors and Medical Interns are to follow the Chief Medical Officer's guidance concerning priority of treatment.
+        1. Лечить всех пациентов, поступивших в медблок.
+            - a. Врачам и интернам запрещается покидать медицинский отдел, пока есть невылеченные пациенты.
+            - b. Врачи и интерны не обязаны лечить пациентов, которые активно и намеренно вредят себе.
+            - c. В случае массовой гибели людей врачи и интерны обязаны следовать указаниям главного врача относительно приоритета лечения.
 
-        2. Collect payment or insurance information before discharging a patient.
+        2. Получать оплату или страховую информацию перед выпиской пациента.
 
-        3. Treat patients in private rooms unless they have only minor injuries.
-            - a. Medical Doctors and Medical Interns are to always admit Command personnel to a private room.
+        3. Лечить пациентов в отдельных палатах, если у них только лёгкие травмы.
+            - a. Врачи и интерны обязаны всегда помещать личный состав командования в отдельную палату.
 
-        4. Dispose of unrevivable cadavers in a manner according to their postmortem instructions.
-            - a. If the postmortem instructions are infeasible or do not specify a method of disposal, Medical Doctors and Medical Interns are to store the cadaver in the morgue, or failing that, a body bag.
+        4. Утилизировать нереанимируемых покойников в соответствии с их посмертными указаниями.
+            - a. Если посмертные указания невыполнимы или не определяют способ утилизации, врачи и интерны обязаны поместить тело в морг, а при отсутствии такой возможности — в мешок для тела.
 
-        5. Keep at least one (1) defibrillator charged and inside the Medical bay at all times.
+        5. Держать как минимум один (1) заряженный дефибриллятор в медблоке в любое время.
 
-        6. Ensure the Medical bay and all equipment in use is in a sterile state as defined by NanoTrasen Cleanliness Regulations.
+        6. Обеспечивать стерильное состояние медблока и всего используемого оборудования, как определено Правилами чистоты компании NanoTrasen.
 
-    ## Paramedics are to:
+    ## Парамедики обязаны:
 
-        1. Retrieve any critically injured or deceased personnel immediately and bring them to Medical.
-            - a. Paramedics are to resuscitate and stabilize patients before transporting them.
-            - b. Paramedics are to follow the Chief Medical Officer's guidance concerning priority for such retrievals.
+        1. Незамедлительно забирать любых тяжело раненных или погибших сотрудников и доставлять их в медблок.
+            - a. Парамедики обязаны реанимировать и стабилизировать пациентов перед их транспортировкой.
+            - b. Парамедики обязаны следовать указаниям главного врача относительно приоритета таких эвакуаций.
 
-        2. Carry bruise packs, ointment, blood packs, a medical-grade stimulant such as ephedrine, and a rollerbed at all times.
+        2. Всегда иметь при себе наборы для ушибов, мазь, пакеты крови, медицинский стимулятор, такой как эфедрин, и каталку.
 
-    ## The Psychologist is:
+    ## Психолог:
 
-        1. To not force treatment upon a patient unless it is required as part of a criminal sentence and/or to prevent harm to themselves and/or others.
+        1. Обязан не принуждать пациента к лечению, если это не требуется в рамках уголовного приговора и/или для предотвращения вреда себе и/или другим.
 
-        2. To not share a patient's mental conditions to anyone other than the patient, the Chief Medical Officer, the patient's head of staff, and the Security department.
-            - a. The Psychologist is to report any personnel who are a potential danger to themselves and/or others to Security.
+        2. Обязан не сообщать о психических состояниях пациента никому, кроме самого пациента, главного врача, руководителя отдела пациента и службы безопасности.
+            - a. Психолог обязан сообщать в службу безопасности о любом персонале, представляющем потенциальную опасность для себя и/или других.
 
-        3. To report to the relevant head of staff member should they find any non-Command crew unfit for duty.
-            - a. If the Psychologist would find a member of Command unfit for duty, they are to escalate the matter to the Chief Medical Officer instead of issuing a formal diagnosis.
+        3. Обязан сообщать соответствующему руководителю отдела, если обнаружит, что кто-либо из экипажа, не входящего в командование, непригоден к службе.
+            - a. Если психолог обнаружит, что член командования непригоден к службе, он обязан передать вопрос главному врачу вместо вынесения официального диагноза.
 
-        4. Permitted to issue drug prescriptions to patients, provided that the patient has a mental condition that is treatable with the prescribed drug.
+        4. Имеет право выписывать пациентам лекарства, при условии что у пациента есть психическое состояние, поддающееся лечению прописанным препаратом.
 </Document>

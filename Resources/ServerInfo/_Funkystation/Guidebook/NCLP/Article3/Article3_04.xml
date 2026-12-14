@@ -1,40 +1,40 @@
 <Document>
-    # Logistics
+    # Логистика
 
-    ## Botanists are:
+    ## Ботаники обязаны:
 
-        1. To provide the bar, kitchen, and Chemistry laboratory with produce as requested, and to prioritize this above all other duties.
-            - a. Botanists are to not charge for produce provided for this purpose.
+        1. Снабжать бар, кухню и химическую лабораторию продукцией по запросу и ставить это выше всех остальных обязанностей.
+            - a. Ботаники не должны брать плату за продукцию, предоставленную для этой цели.
 
-        2. Permitted to grow experimental plants, but may only distribute them with formal approval from the Quartermaster.
-            - a. Botanists are to not produce hazardous chemicals, such as toxins, under any circumstances.
-            - b. Botanists are to destroy any plants that produce hazardous chemicals, or seeds thereof.
+        2. Имеют право выращивать экспериментальные растения, но могут распространять их только с официального одобрения квартирмейстера.
+            - a. Ботаники ни при каких обстоятельствах не должны производить опасные химические вещества, такие как токсины.
+            - b. Ботаники обязаны уничтожать любые растения, производящие опасные химические вещества, или их семена.
 
-        3. To not allow any unregulated plant life outside of Botany.
-            - a. Exceptions may be made by the Quartermaster.
+        3. Не допускать неконтролируемой растительности за пределами ботаники.
+            - a. Исключения могут быть сделаны квартирмейстером.
 
-    ## Cargo Technicians are to:
+    ## Грузчики обязаны:
 
-        1. Deliver all approved orders within fifteen (15) minutes of being approved.
-            - a.  Items produced on station are to be delivered within ten (10) minutes of their production.
+        1. Доставлять все одобренные заказы в течение пятнадцати (15) минут с момента их одобрения.
+            - a. Предметы, произведённые на станции, должны быть доставлены в течение десяти (10) минут с момента их производства.
 
-        2. Not approve any orders, including from the Logistics department, for non-essential items and/or weapons, riot gear, and other items in the Armory and Security categories without formal approval from the Quartermaster.
+        2. Не одобрять никакие заказы, в том числе от логистического отдела, на несущественные предметы и/или оружие, снаряжение для подавления беспорядков и другие предметы категорий «Оружейная» и «Охрана» без официального одобрения квартирмейстера.
 
-        3. Ensure that each delivery's order form gets stamped and/or signed by the recipient, and to provide the Quartermaster with a copy of the order form.
+        3. Обеспечивать проштамповку и/или подпись получателем бланка заказа каждой доставки, а также передавать квартирмейстеру копию бланка заказа.
 
-        4. Restock any publicly accessible vending machine that is out of stock for any product it dispenses.
-            - a. Cargo Technicians are to order the corresponding restock crate upon being notified of such a lack of stock, and are to install the restock crate within fifteen (15) minutes of it being approved.
+        4. Пополнять любой общедоступный торговый автомат, в котором закончился какой-либо из продаваемых товаров.
+            - a. Грузчики обязаны заказывать соответствующий ящик пополнения при получении уведомления о такой нехватке товара и устанавливать его в течение пятнадцати (15) минут с момента одобрения заказа.
 
-        5. To charge non-Logistics personnel scrip for products made in the Cargo bay.
+        5. Брать с персонала, не входящего в логистический отдел, скрипы за продукцию, произведённую в грузовом отсеке.
 
-          - a. Cargo Technicians are to use pricing standards determined by the Quartermaster, if any.
-          - b. Cargo Technicians are to use their own discretion for pricing products if no standard has been set.
+          - a. Грузчики обязаны использовать стандарты ценообразования, установленные квартирмейстером, если таковые имеются.
+          - b. Грузчики обязаны действовать по своему усмотрению при ценообразовании на продукцию, если стандарт не установлен.
 
-    ## The Courier is to:
+    ## Курьер обязан:
 
-        1. Ensure that all incoming mail from the mail teleporter is delivered according to priority and circumstance.
-        2. Charge non-Logistics personnel scrip for any other deliveries, such as mail between personnel.
+        1. Обеспечивать доставку всей входящей почты из почтового телепортера в соответствии с приоритетом и обстоятельствами.
+        2. Брать с персонала, не входящего в логистический отдел, скрипы за любые другие доставки, например почту между сотрудниками.
 
-        - a. The Courier is to use pricing standards determined by the Quartermaster, if any.
-        - b. The Courier is to use their own discretion for pricing services if no standard has been set.
+        - a. Курьер обязан использовать стандарты ценообразования, установленные квартирмейстером, если таковые имеются.
+        - b. Курьер обязан действовать по своему усмотрению при ценообразовании услуг, если стандарт не установлен.
 </Document>

@@ -1,138 +1,137 @@
 <Document>
-    # Command
+    # Командование
 
-        ## All Command personnel are:
+        ## Весь личный состав командования обязан:
 
-            1. To ensure the operational efficiency and safety of the station, primarily for their own department.
-                - a. Command personnel are to ensure that their department's assets are in working condition and that their subordinates are following all relevant procedure.
-                - b. Command personnel are to communicate and coordinate with other departments, primarily through the heads of those departments.
-                - c. Command personnel are to avoid frivolous use of equipment that represents their position, or distribution thereof to other personnel. Such equipment includes, but is not limited to, uniforms, communications consoles, and stamps.
+            1. Обеспечивать операционную эффективность и безопасность станции, в первую очередь в своём отделе.
+                - a. Личный состав командования обязан обеспечивать работоспособность имущества своего отдела и соблюдение подчинёнными всех соответствующих процедур.
+                - b. Личный состав командования обязан взаимодействовать и координировать действия с другими отделами, в первую очередь через руководителей этих отделов.
+                - c. Личный состав командования обязан избегать несерьёзного использования снаряжения, символизирующего их должность, а также его распределения среди другого персонала. К такому снаряжению относятся, помимо прочего, униформа, консоли связи и печати.
 
-            2. To uphold NanoTrasen’s authority and dignity upon their station.
-                - a. Command personnel are to never, by word or action, encourage negative sentiment towards NanoTrasen.
+            2. Поддерживать авторитет и достоинство NanoTrasen на своей станции.
+                - a. Личному составу командования никогда не следует словом или делом поощрять негативное отношение к NanoTrasen.
 
-            3. To maintain confidentiality concerning NanoTrasen Corporate Secrets.
-                - a. Command personnel are to report any breaches of confidentiality to the Captain and Corporate Liaison.
+            3. Сохранять конфиденциальность корпоративных секретов NanoTrasen.
+                - a. Личный состав командования обязан сообщать о любых нарушениях конфиденциальности капитану и корпоративному представителю.
 
-            4. Permitted to employ personnel to their department, promote and demote personnel within their department, and fire personnel from their department.
-                - a. Command personnel are to log such actions with the appropriate paperwork (CMD-01, CMD-02, CMD-03) and submit a copy of it to the Executive Officer.
+            4. Имеет право нанимать персонал в свой отдел, повышать и понижать персонал в пределах своего отдела, а также увольнять персонал из своего отдела.
+                - a. Личный состав командования обязан фиксировать такие действия в соответствующей документации (CMD-01, CMD-02, CMD-03) и передавать её копию исполнительному директору.
 
-        ## The Captain is to:
+        ## Капитан обязан:
 
-            1. Oversee all Command personnel to ensure that the station’s departments are adequately performing their assigned duties.
+            1. Надзирать за всем личным составом командования, чтобы отделы станции надлежащим образом выполняли возложенные на них обязанности.
 
-            2. Coordinate with Command personnel in regard to potential disruption to NanoTrasen operations.
+            2. Координировать действия с личным составом командования в отношении потенциальных сбоев в работе NanoTrasen.
 
-            3. Ensure that any issues that arise between Command personnel are resolved.
+            3. Обеспечивать решение любых проблем, возникающих между членами командования.
 
-            4. Ensure that the crew stays loyal to NanoTrasen and its business interests.
+            4. Обеспечивать лояльность экипажа NanoTrasen и её коммерческим интересам.
 
-            5. Ensure that NanoTrasen Colonial Law and Procedure is being enforced.
-                - a. The Captain is to act only as an overseer to Security and Internal Affairs and is to only directly intervene when the situation requires their authority.
+            5. Обеспечивать соблюдение Колониального права и процедур NanoTrasen.
+                - a. Капитан обязан выступать лишь в роли наблюдателя за службой безопасности и внутренними делами и вмешиваться напрямую только тогда, когда ситуация требует его полномочий.
 
-            6. Ensure the safety of the station's nuclear authentication disk at all costs.
+            6. Обеспечивать безопасность диска ядерной аутентификации станции любой ценой.
 
-        ## The Executive Officer is to:
+        ## Исполнительный директор обязан:
 
-            1. Archive a copy of all paperwork pertinent to the operation of Command and Internal Affairs.
+            1. Архивировать копию всей документации, относящейся к работе командования и внутренних дел.
 
-            2. Monitor major legal decisions in order to raise necessary concerns and authorizations to the Captain.
+            2. Отслеживать важные правовые решения, чтобы доводить необходимые опасения и запросы на утверждение до капитана.
 
-            3. Not provide any access to personnel without authorization from the head of the department associated with that access.
-                - a. If the access type(s) fall under Internal Affairs, or under no other department, the Executive Officer is to use their own discretion.
-                - b. Executive Officer SOP § 5a and Detective SOP § 2a are exceptions to point 3 and overrule it.
+            3. Не предоставлять какой-либо доступ персоналу без разрешения руководителя отдела, связанного с этим доступом.
+                - a. Если тип(ы) доступа относятся к внутренним делам или не относятся ни к одному другому отделу, исполнительный директор обязан действовать по своему усмотрению.
+                - b. СРП исполнительного директора § 5a и СРП детектива § 2a являются исключениями из пункта 3 и имеют преимущественную силу над ним.
 
-            4. Escalate major Standard Operating Procedure violations to the Captain in the event that it cannot be resolved by any other means.
+            4. Передавать капитану сведения о серьёзных нарушениях стандартных рабочих процедур, если их невозможно урегулировать никаким иным способом.
 
-            5. Approve Search Warrants (SEC-02) for Security personnel, unless they are invalid or frivolous.
-                - a. The Executive Officer is to provide one (1) member of any group of Security personnel conducting the search of another department with the access types needed to enter any rooms to be searched. This access is to be revoked as soon as the search has been completed.
+            5. Утверждать ордера на обыск (SEC-02) для сотрудников службы безопасности, если они не являются недействительными или необоснованными.
+                - a. Исполнительный директор обязан предоставить одному (1) сотруднику любой группы службы безопасности, проводящей обыск другого отдела, типы доступа, необходимые для входа в любые обыскиваемые помещения. Этот доступ должен быть отозван сразу после завершения обыска.
 
-            6. Approve any orders for Security on the Station Defense Reserves (SEC) that align with NanoTrasen's business interests.
+            6. Утверждать любые заказы службы безопасности на средства Резервов обороны станции (СБ), которые соответствуют коммерческим интересам NanoTrasen.
 
-        ## The Research Director is to:
+        ## Научный руководитель обязан:
 
-            1. Archive a copy of all Anomaly Reports (RND-01) and Artifact Logs (RND-02) and ensure they comply with Scientist/Research Assistant SOP § 2a and 3.
+            1. Архивировать копию всех отчётов об аномалиях (RND-01) и отчётов об артефактах (RND-02) и обеспечивать их соответствие СРП учёного/научного ассистента § 2a и 3.
 
-            2. Ensure that any damage caused by anomalies and/or artifacts is minimized.
-                - a. The Research Director is to ensure that any artifacts not actively being studied are contained in an artifact container.
-                - b. The Research Director is to ensure that any artifact or anomaly that has a significant risk of producing a disproportionate amount of damage to the station and/or station productivity is destroyed immediately.
+            2. Обеспечивать минимизацию любого ущерба, причинённого аномалиями и/или артефактами.
+                - a. Научный руководитель обязан обеспечивать содержание любых артефактов, которые не изучаются активно, в контейнере для артефактов.
+                - b. Научный руководитель обязан обеспечивать немедленное уничтожение любого артефакта или аномалии, представляющих значительный риск причинения несоразмерного ущерба станции и/или производительности станции.
 
-            3. Ensure that any requests for Tier 1 and 2 technological research made by other Command personnel are followed and prioritized.
+            3. Обеспечивать выполнение и приоритизацию любых запросов на технологические исследования уровня 1 и 2, поступивших от других членов командования.
 
-            4. Ensure that all cyborgs on the station follow their default laws.
-                - a. The Research Director is to destroy any cyborgs that pose a threat to NanoTrasen's business interests and create a new chassis for them.
+            4. Обеспечивать соблюдение всеми киборгами станции их стандартных законов.
+                - a. Научный руководитель обязан уничтожать любых киборгов, представляющих угрозу коммерческим интересам NanoTrasen, и создавать для них новый корпус.
 
-        ## The Chief Medical Officer is to:
+        ## Главный врач обязан:
 
-        1. Ensure that all medical patients, living or dead, are treated to the point they can return to work, provided that they can afford treatment.
+            1. Обеспечивать лечение всех пациентов медблока, живых или мёртвых, до состояния, в котором они могут вернуться к работе, при условии, что они могут оплатить лечение.
+                - a. В случае массовой гибели людей главный врач обязан обеспечивать, чтобы медицинский отдел отдавал приоритет личному составу командования, затем сотрудникам службы безопасности, перед всеми остальными пациентами.
 
-        - a. In a mass-casualty event, the Chief Medical Officer is to ensure that the Medical department prioritizes Command personnel, followed by Security personnel, over all other patients.
+            2. Обеспечивать надлежащий сбор и обработку страховой информации.
 
-        2. Ensure that insurance information is being properly collected and processed.
+            3. Обеспечивать соблюдение медицинским отделом Правил чистоты компании NanoTrasen.
 
-        3. Ensure that the Medical department adheres to NanoTrasen Cleanliness Regulations.
+            4. Проводить психиатрическую оценку личного состава командования, если их психическая пригодность к службе ставится под сомнение.
 
-        4. Conduct a psychiatric evaluation on Command personnel if their mental fitness for duty is called into question.
+        ## Старший инженер обязан:
 
-        ## The Chief Engineer is to:
+            1. Обеспечивать поддержание структурной целостности станции силами инженерного отдела.
+                - a. Хранилище, мостик, служба безопасности, машинные залы и медблок должны иметь приоритет в указанном порядке.
 
-            1. Ensure that the structural stability of the station is maintained by the Engineering department.
-                - a. The vault, bridge, Security department, engine rooms, and Medical bay are to be prioritized in that order.
+            2. Обеспечивать циркуляцию в системе распределения воздуха смеси газов, соответствующей СРП инженера/технического ассистента § 2a.
 
-            2. Ensure that air distribution system circulates a mixture of gases compliant with Station Engineer/Technical Assistant SOP § 2a.
+            3. Обеспечивать надлежащее обслуживание инженерным отделом всех активных двигателей.
+                - a. Отчёт о состоянии двигателей (ENG-01) должен представляться исполнительному директору каждые тридцать (30) минут.
 
-            3. Ensure that all active engines are adequately maintained by the Engineering department.
-                - a. An Engine Status Report (ENG-01) is to be submitted to the Executive Officer every thirty (30) minutes.
+            4. Обеспечивать работу инженерного отдела как по предотвращению, так и по устранению любых атмосферных угроз, включая, помимо прочего, разгерметизацию, утечки газа и пожары.
 
-            4. Ensure that the Engineering department works to both prevent and combat any atmospheric hazards, including but not limited to spacing, gas leaks, and fires.
+            5. Публично объявлять любую структурно нестабильную зону аварийной, если её невозможно реально отремонтировать.
 
-            5. Publicly declare any structurally unstable area as condemned in the event that it cannot feasibly be repaired.
+            a. Старший инженер обязан обеспечивать чёткое обозначение таких зон как опасных.
 
-            a. The Chief Engineer is to ensure that such areas are clearly indicated as hazardous.
+            6. Осматривать новые сооружения на предмет соответствия Правилам строительства и расширения NanoTrasen.
 
-            6. Inspect new constructions to ensure they adhere to the NanoTrasen Building & Expansion Regulations.
+        ## Квартирмейстер обязан:
 
-        ## The Quartermaster is to:
+            1. Обеспечивать выполнение всех доставок в установленные сроки, определённые в СРП грузчика § 1.
 
-            1. Ensure that all deliveries are made by their deadlines as determined under Cargo Technician SOP § 1.
+            2. Утверждать любой несущественный заказ, использующий бюджет другого отдела, только при его одобрении руководителем этого отдела.
+                - a. Любые заказы на оружие, снаряжение для подавления беспорядков и другие предметы категорий «Оружейная» и «Охрана» должны быть отклонены, если они не одобрены как комендантом, так и исполнительным директором.
+                - b. Любые заказы, размещённые за счёт Резервов обороны станции (СБ), должны быть отклонены, если они не одобрены исполнительным директором или капитаном.
 
-            2. Only approve any non-essential order that uses another department's budget if it is approved by the head of that department.
-                - a. Any orders for weapons, riot gear, and other items in the Armory and Security categories are to be denied unless approved by both the Commandant and the Executive Officer.
-                - b. Any orders made by on the Station Defense Reserves (SEC) are to be denied unless they have approval of the Executive Officer or the Captain.
+            3. Обеспечивать распределение материалов, закупленных, собранных или произведённых его отделом, другим отделам в соответствии с их потребностью в этих материалах.
 
-            3. Ensure that materials purchased, collected, or produced by their department are distributed to other departments based on their need for those materials.
+            4. Архивировать копию всех бланков заказов.
+                - a. Каждый бланк заказа должен быть проштампован и/или подписан получателем.
 
-            4. Archive a copy of all order forms.
-                - a. Each order form must be stamped and/or signed by the recipient.
+            5. Обеспечивать отключение почтового телепортера, если на станции в данный момент не работает ни один курьер.
 
-            5. Ensure the mail teleporter is disabled if there is no Courier currently working on the station.
+        ## Директор по гостеприимству:
 
-        ## The Hospitality Director is:
+            1. Обязан организовывать меню для сервисного отдела с помощью цифровой доски кейтеринга и обеспечивать распространение копий меню в бар, кухню и среди их посетителей.
+                - a. Директор по гостеприимству обязан включать как минимум одну (1) позицию еды и как минимум одну (1) позицию напитков, которые могут безопасно употреблять представители любой расы.
 
-            1. To organize a menu for the Service department using their catering digi-board and ensure that copies of the menu are distributed to the bar, kitchen, and patrons thereof.
-                - a. The Hospitality Director is to include, at minimum, at least one (1) food option and at least one (1) drink option that can be safely consumed by any given species.
+            2. Обязан обеспечивать предоставление экипажу еды, напитков и развлечений во время перерыва, установленного профсоюзом.
 
-            2. To ensure that food, drink, and entertainment are provided to the crew during a union-mandated break.
+            3. Обязан стратегически планировать мероприятия для повышения морального духа экипажа.
 
-            3. To schedule events strategically to bolster crew morale.
+            4. Имеет право запрещать любому посетителю, не входящему в командование, вход в сервисную зону в ответ на любое оскорбительное, неподобающее и/или антисанитарное поведение.
+                - a. Такой запрет допускает использование коридоров в пределах или вокруг этой зоны.
 
-            4. Permitted to prohibit any non-Command patron from entering the Service area in response to any abusive, inappropriate, and/or unsanitary behavior.
-                - a. Such a prohibition allows use of hallways in or around the area.
+            5. Имеет право проводить рекламные кампании услуг и товаров по всей станции.
+                - a. Эти рекламные кампании не должны нарушать работу других отделов.
+                - b. Эти рекламные кампании должны продвигать товары в соответствии с коммерческими интересами NanoTrasen.
+                - c. Эти рекламные кампании не должны становиться расходом, превышающим денежную ценность, которую они приносят NanoTrasen.
 
-            5. Permitted to run advertising campaigns for services and products across the station.
-                - a. These advertising campaigns must not disrupt the work of other departments.
-                - b. These advertising campaigns must promote products in a manner consistent with NanoTrasen's business interests.
-                - c. These advertising campaigns are not to become an expense greater than the monetary value it provides to NanoTrasen.
+        ## Корпоративный представитель обязан:
 
-        ## The Corporate Liaison is to:
+            1. Представлять наилучшие интересы Центрального командования NanoTrasen словом и делом.
 
-            1. Represent the best interests of NanoTrasen's Central Command by both word and action.
+            2. Заполнить Форму на оценку командных навыков (CMD-04) на каждого другого члена командования.
+                - a. Эти отчёты должны быть отправлены по факсу в Центральное командование до конца смены.
 
-            2. Complete a Command Performance Review (CMD-04) on each other member of Command.
-                - a. These reports are to be faxed to Central Command before the end of the shift.
+            3. Представлять командование в официальной переписке между ним и профсоюзами.
+                - a. Корпоративный представитель обязан подчиняться капитану в отношении любых действий, предпринятых по результатам такой переписки.
 
-            3. Represent Command in formal communication between them and unions.
-                - a. The Corporate Liaison is to defer to the Captain concerning any action taken as a result of such communication.
-
-            4. Communicate with Central Command via fax or the red phone in the event of a major disruption to the station's efficiency.
+            4. Связываться с Центральным командованием по факсу или красному телефону в случае серьёзного нарушения эффективности станции.
 </Document>
