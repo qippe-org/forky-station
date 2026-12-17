@@ -19,28 +19,28 @@ uniform sampler2D dither_areas;
 uniform sampler2D color_ramp;
 
 // Posterisation step count for the nebula bands.
-uniform highp float steps = 8.0;
+uniform highp float steps;
 // Width of the band edge that gets dithered, in cloud density units.
-uniform highp float edge_size = 0.01;
-uniform highp vec2 uv_scale = vec2(2.0, 2.0);
-uniform highp vec2 uv_offset = vec2(0.0, 0.0);
-uniform highp float twinkle_speed = 0.6;
+uniform highp float edge_size;
+uniform highp vec2 uv_scale;
+uniform highp vec2 uv_offset;
+uniform highp float twinkle_speed;
 // How strongly the rift lanes darken the nebula. Kept below 1 so lanes read as dust, not holes.
-uniform highp float rift_strength = 0.55;
+uniform highp float rift_strength;
 
 // --- Star field ---
 // Star cells across the viewport height. Relative to the screen rather than a raw pixel size, so
 // stars keep their apparent size at any resolution instead of shrinking on high-DPI displays.
-uniform highp float star_cells = 30.0;
+uniform highp float star_cells;
 // Fraction of grid cells that hold a star.
-uniform highp float star_density = 0.55;
+uniform highp float star_density;
 // Star radius in cell units.
-uniform highp float star_size_min = 0.05;
-uniform highp float star_size_max = 0.22;
+uniform highp float star_size_min;
+uniform highp float star_size_max;
 // Brightness of the dimmest stars. Most stars sit near this, so it stays well above zero.
-uniform highp float star_brightness_min = 0.18;
+uniform highp float star_brightness_min;
 // Viewport rotation in radians, driven per-layer by the overlay from the eye's rotation.
-uniform highp float rotation = 0.0;
+uniform highp float rotation;
 
 const highp float PI = 3.14159265359;
 const highp float DITHER_STRENGTH = 0.30;

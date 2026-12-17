@@ -87,4 +87,5 @@
     smoke_persistance: 2.5
     smoke_amplitude: 0.55
     smoke_starting_offset: 0.02
+    uv_offset: "0, 0"
     uv_scale: "1, 1"

@@ -22,17 +22,17 @@ uniform sampler2D color_gradient;
 // This is a float rather than an int on purpose: ParallaxManager's shaderParams parser infers types
 // from the value's shape and always produces floats, and Clyde dispatches on the boxed CLR type, so
 // an int uniform would never receive its value.
-uniform highp float octaves = 5.0;
-uniform highp float speed_1 = 0.4;
-uniform highp float speed_2 = 0.15;
-uniform highp float smoke_persistance = 2.5;
-uniform highp float smoke_amplitude = 0.55;
-uniform highp float smoke_starting_offset = 0.02;
+uniform highp float octaves;
+uniform highp float speed_1;
+uniform highp float speed_2;
+uniform highp float smoke_persistance;
+uniform highp float smoke_amplitude;
+uniform highp float smoke_starting_offset;
 
 // Parallax shift in UV units, driven per layer.
-uniform highp vec2 uv_offset = vec2(0.0, 0.0);
+uniform highp vec2 uv_offset;
 // Scales the noise so the smoke reads at a useful size on a 1080p viewport.
-uniform highp vec2 uv_scale = vec2(1.0, 1.0);
+uniform highp vec2 uv_scale;
 
 // Guard so a prototype can't set octaves high enough to stall the GPU.
 const highp int MAX_OCTAVES = 6;

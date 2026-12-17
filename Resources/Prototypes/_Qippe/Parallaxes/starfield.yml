@@ -33,8 +33,15 @@
         steps: "16"
         edge_size: "0.01"
         uv_scale: "1.5, 1.5"
+        uv_offset: "0.0, 0.0"
         twinkle_speed: "0.6"
         rift_strength: "0.55"
+        star_cells: "30.0"
+        star_density: "0.55"
+        star_size_min: "0.05"
+        star_size_max: "0.22"
+        star_brightness_min: "0.18"
+        rotation: "0.0"
   layersLQ:
     # Cheap fallback for `parallax.low_quality`. Not a shader layer, so no extra samplers are bound.
     - texture:
