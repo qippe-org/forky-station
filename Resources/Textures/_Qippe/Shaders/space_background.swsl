@@ -39,8 +39,6 @@ uniform highp float star_size_min;
 uniform highp float star_size_max;
 // Brightness of the dimmest stars. Most stars sit near this, so it stays well above zero.
 uniform highp float star_brightness_min;
-// Viewport rotation in radians, driven per-layer by the overlay from the eye's rotation.
-uniform highp float rotation;
 
 const highp float PI = 3.14159265359;
 const highp float DITHER_STRENGTH = 0.30;
@@ -68,7 +66,7 @@ highp vec4 star_hash(highp vec2 cell)
                           dot(cell, vec2(113.5, 271.9)))) * 43758.5453123);
 }
 
-// Procedural star field, evaluated per pixel in screen space.
+// Procedural star field, evaluated per pixel in the nebula's texture space.
 //
 // This is done in the shader rather than from a baked texture for a few reasons:
 //  * Stars are pixel-sized, so a texture has to be either tiny (blurry when stretched) or
@@ -77,12 +75,21 @@ highp vec4 star_hash(highp vec2 cell)
 //    field has real variety instead of a repeating lattice.
 //  * No tiling seams as the parallax scrolls.
 //
+// `star_uv` is the nebula's own UV (already scaled and offset), so the stars share its scrolling,
+// parallax and rotation. Generating them from screen coordinates instead means re-deriving the
+// quad's transform by hand, which is easy to get wrong: it misses the viewport aspect ratio and a
+// Y-flipped render target, and the two layers then drift apart.
+//
+// `uv_to_px` converts `star_uv` to pixels, so a cell is square on screen. It is computed by the
+// caller because it needs screen-space derivatives, which only exist in the fragment stage - this
+// helper is emitted into the vertex shader too, where dFdx/dFdy would not compile.
+//
 // Returns the star's coverage in .a and its colour in .rgb.
-highp vec4 star_field(highp vec2 frag_coord)
+highp vec4 star_field(highp vec2 star_uv, highp vec2 uv_to_px)
 {
-    // Cell size in pixels, derived from the viewport height so stars scale with the screen.
-    highp float cell_px = 1.0 / (SCREEN_PIXEL_SIZE.y * max(star_cells, 1.0));
-    highp vec2 p = frag_coord / cell_px;
+    // `star_cells` is cells across the viewport height, as the uniform documents, so scale the
+    // pixel position by that many cells per screen height.
+    highp vec2 p = star_uv * uv_to_px * (max(star_cells, 1.0) * SCREEN_PIXEL_SIZE.y);
 
     highp vec4 best = vec4(0.0, 0.0, 0.0, 0.0);
 
@@ -171,24 +178,40 @@ void fragment()
     // Star coverage includes the soft halo, so stars fade into the nebula instead of stamping a
     // hard disc onto it.
     //
-    // The star field is generated from screen coordinates, but the nebula is sampled from the quad's
-    // UVs. The layer's quad is drawn in world space, so the nebula already rotates with the camera;
-    // the stars have to be rotated here to match, or they would stay pinned to the screen while the
-    // nebula turned underneath them.
+    // The star field is evaluated in the nebula's own texture space: the same uv the maps above are
+    // sampled with. Sharing that coordinate space means the stars scroll, parallax and rotate with
+    // the nebula for free, rather than the quad's transform having to be re-derived in screen space.
+    // Dividing back by uv_scale undoes the nebula's zoom, so star cells stay a fixed fraction of the
+    // viewport regardless of what uv_scale a prototype picks.
+    highp vec2 star_uv = uv / max(uv_scale, vec2(0.001));
+
+    // Convert `star_uv` to pixels before quantising into cells, so a cell is square on screen.
+    // The fallback assumes the quad matches the screen exactly (true while the camera is not
+    // rotated, and for the menu background). It is not right in general: the quad covers the
+    // viewport's world-space bounding box, which for a rotated camera is larger than the view and
+    // has a different aspect. Using the screen aspect anyway shears the cells along whichever world
+    // axis the camera is turned towards; at 45 degrees the bounding box is square, so the cells get
+    // stretched by the full screen aspect along a screen diagonal.
     //
-    // The nebula is sampled at UV * uv_scale, so a uv_offset shift moves it by
-    // uv_offset * viewport / uv_scale in pixels. The same conversion is applied to the stars,
-    // otherwise they would scroll faster than the nebula and read as a separate plane.
-    highp vec2 star_coord = FRAGCOORD.xy + uv_offset / (SCREEN_PIXEL_SIZE * max(uv_scale, vec2(0.001)));
+    // `star_uv` is linear in screen position, so its screen-space gradients say how fast u and v
+    // change per pixel, and their reciprocals are pixels per unit of u and of v. The quad is a
+    // rectangle and the world->screen transform only rotates and scales it uniformly, so the two
+    // gradients stay orthogonal and their lengths are all that is needed - no cross terms, and no
+    // determinant (which would be a tiny uv^2/pixel^2 value and could underflow on fp16 GPUs).
+    //
+    // The derivatives live here rather than in star_field() because only the fragment stage has
+    // them: every helper is emitted into the vertex shader as well, and dFdx/dFdy do not exist
+    // there.
+    highp vec2 uv_to_px = 1.0 / SCREEN_PIXEL_SIZE;
+#ifdef HAS_DFDX
+    // Component-wise on purpose: some GLES profiles only expose the scalar dFdx/dFdy overloads.
+    highp float len_u = length(vec2(dFdx(star_uv.x), dFdy(star_uv.x)));
+    highp float len_v = length(vec2(dFdx(star_uv.y), dFdy(star_uv.y)));
+    if (len_u > 0.0 && len_v > 0.0)
+        uv_to_px = 1.0 / vec2(len_u, len_v);
+#endif
 
-    // Rotate about the viewport centre, matching the rotation the quad gets from the camera.
-    highp vec2 half_size = 0.5 / SCREEN_PIXEL_SIZE;
-    highp float sr = -sin(rotation);
-    highp float cr = cos(rotation);
-    highp vec2 rel = star_coord - half_size;
-    star_coord = vec2(rel.x * cr - rel.y * sr, rel.x * sr + rel.y * cr) + half_size;
-
-    highp vec4 stars = star_field(star_coord);
+    highp vec4 stars = star_field(star_uv, uv_to_px);
 
     highp vec3 col = texture2D(color_ramp, vec2(cloud, 0.5)).rgb;
     col = mix(col, stars.rgb, stars.a);

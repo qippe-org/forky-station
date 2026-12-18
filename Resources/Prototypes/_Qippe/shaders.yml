@@ -64,7 +64,6 @@
     star_size_min: 0.05
     star_size_max: 0.22
     star_brightness_min: 0.18
-    rotation: 0
 
 # Smoke/fog sky parallax shader prototype.
 #
