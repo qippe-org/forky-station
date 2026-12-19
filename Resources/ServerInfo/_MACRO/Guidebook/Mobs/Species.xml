@@ -3,19 +3,22 @@
 
   Nanotrasen нанимает разнообразные разумные виды.
   <Box>
-    <GuideEntityEmbed Entity="AppearanceArachnid" Caption="Арахнид"/>
-    <GuideEntityEmbed Entity="AppearanceDiona" Caption="Диона"/>
-    <GuideEntityEmbed Entity="AppearanceDwarf" Caption="Дворф"/>
-    <GuideEntityEmbed Entity="AppearanceHuman" Caption="Человек"/>
-    <!--<GuideEntityEmbed Entity="MobUngu" Caption="Ungu"/>!--> <!--Macrocosm-->
-  </Box>
-  <Box>
     <GuideEntityEmbed Entity="AppearanceMoth" Caption="Ниан"/>
     <GuideEntityEmbed Entity="AppearanceReptilian" Caption="Унатх"/>
     <GuideEntityEmbed Entity="AppearanceSlimePerson" Caption="Слаймалюд"/>
     <GuideEntityEmbed Entity="AppearanceVox" Caption="Вокс"/>
   </Box>
   <Box>
+  <GuideEntityEmbed Entity="AppearanceArachnid" Caption="Арахнид"/>
+    <GuideEntityEmbed Entity="AppearanceDiona" Caption="Диона"/>
+    <GuideEntityEmbed Entity="AppearanceDwarf" Caption="Дворф"/>
+    <GuideEntityEmbed Entity="AppearanceHuman" Caption="Человек"/>
+    <GuideEntityEmbed Entity="MobUngu" Caption="Унгу"/>
+  </Box>
+  <Box>
+    <GuideEntityEmbed Entity="MobKodepiia" Caption="Кодепия"/>
+    <GuideEntityEmbed Entity="MobGastropoid" Caption="Гастропоид"/>
+    <GuideEntityEmbed Entity="MobGray" Caption="Грэй"/>
     <GuideEntityEmbed Entity="AppearanceVulpkanin" Caption="Вульпакин"/>
   </Box>
 </Document>
