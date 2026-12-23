@@ -1,10 +1,10 @@
-# Lieutenant Memo
+# Служебная записка лейтенанта
 [color=#9b013a]▄▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 █   [color=#b5294e]█▄▄▄▄█[/color]   [head=2][bolditalic]AEGIS Security Consolidated[/bolditalic][/head]
-█   [color=#b5294e]█[/color][color=#0000]░░[/color][color=#b5294e]███[/color]   [color=#b5294e][head=3]DOC-MEM Security Agent Memo[/head][/color]
-█   [color=#0000]░[/color][color=#b5294e]▀▄█▀[/color][color=#0000]░[/color]   [head=3]From:[/head] [signature], Lieutenant.
+█   [color=#b5294e]█[/color][color=#0000]░░[/color][color=#b5294e]███[/color]   [color=#b5294e][head=3]DOC-MEM Бланк служебной записки службы безопасности[/head][/color]
+█   [color=#0000]░[/color][color=#b5294e]▀▄█▀[/color][color=#0000]░[/color]   [head=3]From:[/head] [signature], лейтенант.
 █▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
-█   [italic]"Leave no stone unturned."[/italic]
+█   [italic]«Не оставляйте камня на камне».[/italic]
 ▀▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄[/color]
 
     [form]

@@ -1,10 +1,10 @@
-# Assistant Memo
+# Служебная записка ассистента
 [color=#1b67a5]╔══════════════════════════════════════
 ║ [color=#605d77]▄█▀▀▀▄[/color]   [head=2]NANOTRASEN[/head]
-║ [color=#605d77]██████[/color]   [color=#605d77][head=3]CIV Standard Memo Template[/head][/color]
-║ [color=#605d77]██[/color][color=#0000]░░░[/color][color=#605d77]█[/color]   [head=3]From:[/head] [signature], Assistant.
+║ [color=#605d77]██████[/color]   [color=#605d77][head=3]Стандартный бланк служебной записки гражданского персонала[/head][/color]
+║ [color=#605d77]██[/color][color=#0000]░░░[/color][color=#605d77]█[/color]   [head=3]From:[/head] [signature], ассистент.
 ╟──────────────────────────────────────
-║ [italic]"Made with 25% recycled maintenance parts!"[/italic]
+║ [italic]«Изготовлено на 25% из переработанных ремонтных деталей!»[/italic]
 ╚══════════════════════════════════════[/color]
 
     [form]

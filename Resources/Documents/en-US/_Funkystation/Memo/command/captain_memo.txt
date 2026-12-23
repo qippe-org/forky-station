@@ -1,10 +1,10 @@
-# Captain Memo
+# Служебная записка капитана
 [color=#1b67a5]╔══════════════════════════════════════
 ║ [color=#0000]░░[/color][color=#185e98]██[/color][color=#0000]░░[/color]   [head=2]NANOTRASEN[/head]
-║ [color=#185e98]▀████▀[/color]   [color=#185e98][head=3]CMD Standard Memo Template[/head][/color]
-║ [color=#185e98]▄█▀▀█▄[/color]   [head=3]From:[/head] [signature], Captain.
+║ [color=#185e98]▀████▀[/color]   [color=#185e98][head=3]Стандартный бланк служебной записки командования[/head][/color]
+║ [color=#185e98]▄█▀▀█▄[/color]   [head=3]From:[/head] [signature], капитан.
 ╟──────────────────────────────────────
-║ [italic]"There can be only one Captain to a ship."[/italic]
+║ [italic]«На корабле может быть только один капитан».[/italic]
 ╚══════════════════════════════════════[/color]
 
     [form]

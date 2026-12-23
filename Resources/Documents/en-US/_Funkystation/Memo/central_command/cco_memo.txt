@@ -1,10 +1,10 @@
-# CentComm Officer Memo
+# Служебная записка офицера ЦК
 [color=#1b67a5]╔══════════════════════════════════════
 ║ [color=#3c9751]█▀▀▀▀█[/color]   [head=2]NANOTRASEN[/head]
-║ [color=#3c9751]█[/color][color=#0000]░[/color][color=#3c9751]██[/color][color=#0000]░░[/color]   [color=#3c9751][head=3]NCC Standard Memo Template[/head][/color]
-║ [color=#3c9751]█▄▄▄▄█[/color]   [head=3]From:[/head] [signature], CC Officer.
+║ [color=#3c9751]█[/color][color=#0000]░[/color][color=#3c9751]██[/color][color=#0000]░░[/color]   [color=#3c9751][head=3]Стандартный бланк служебной записки NCC[/head][/color]
+║ [color=#3c9751]█▄▄▄▄█[/color]   [head=3]From:[/head] [signature], офицер ЦК.
 ╟──────────────────────────────────────
-║ [italic]"Please read the contents of this memo carefully."[/italic]
+║ [italic]«Пожалуйста, внимательно ознакомьтесь с содержанием этой служебной записки».[/italic]
 ╚══════════════════════════════════════[/color]
 
     [form]

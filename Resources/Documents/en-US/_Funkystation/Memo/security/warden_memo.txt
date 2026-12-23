@@ -1,10 +1,10 @@
-# Warden Memo
+# Служебная записка смотрителя
 [color=#9b013a]▄▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 █   [color=#0000]░[/color][color=#b5294e]█[/color][color=#0000]░[/color][color=#b5294e]█[/color][color=#0000]░[/color][color=#b5294e]█[/color]   [head=2][bolditalic]AEGIS Security Consolidated[/bolditalic][/head]
-█   [color=#b5294e]▀█▀█▀█[/color]   [color=#b5294e][head=3]DOC-MEM Security Agent Memo[/head][/color]
-█   [color=#0000]░[/color][color=#b5294e]█[/color][color=#0000]░[/color][color=#b5294e]█[/color][color=#0000]░[/color][color=#b5294e]█[/color]   [head=3]From:[/head] [signature], Warden.
+█   [color=#b5294e]▀█▀█▀█[/color]   [color=#b5294e][head=3]DOC-MEM Бланк служебной записки службы безопасности[/head][/color]
+█   [color=#0000]░[/color][color=#b5294e]█[/color][color=#0000]░[/color][color=#b5294e]█[/color][color=#0000]░[/color][color=#b5294e]█[/color]   [head=3]From:[/head] [signature], смотритель.
 █▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
-█   [italic]"Rocks for you, bars for them!"[/italic]
+█   [italic]«Камни для вас, решётки для них!»[/italic]
 ▀▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄[/color]
 
     [form]

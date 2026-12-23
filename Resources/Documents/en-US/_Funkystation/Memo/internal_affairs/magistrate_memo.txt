@@ -1,10 +1,10 @@
-# Magistrate Memo
+# Служебная записка магистрата
 [color=#1b67a5]╔══════════════════════════════════════
 ║ [color=#0000]░░[/color][color=#bda499]▄█▄[/color][color=#0000]░[/color]   [head=2]NANOTRASEN[/head]
-║ [color=#0000]░░[/color][color=#bda499]▄▀█▀[/color]   [color=#bda499][head=3]IAB Standard Memo Template[/head][/color]
-║ [color=#bda499]▄▀[/color][color=#0000]░░░░[/color]   [head=3]From:[/head] [signature], Magistrate.
+║ [color=#0000]░░[/color][color=#bda499]▄▀█▀[/color]   [color=#bda499][head=3]Стандартный бланк служебной записки отдела внутренних дел[/head][/color]
+║ [color=#bda499]▄▀[/color][color=#0000]░░░░[/color]   [head=3]From:[/head] [signature], магистрат.
 ╟──────────────────────────────────────
-║ [italic]"All rulings are final."[/italic]
+║ [italic]«Все решения окончательны».[/italic]
 ╚══════════════════════════════════════[/color]
 
     [form]

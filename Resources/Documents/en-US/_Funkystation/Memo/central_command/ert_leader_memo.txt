@@ -1,10 +1,10 @@
-# ERT Leader Memo
+# Служебная записка командира ОБР
 [color=#1b67a5]╔══════════════════════════════════════
 ║ [color=#0000]░░[/color][color=#3c9751]██[/color][color=#0000]░░[/color]   [head=2]NANOTRASEN[/head]
-║ [color=#3c9751]▀████▀[/color]   [color=#185e98][head=3]NCC Standard Memo Template[/head][/color]
-║ [color=#3c9751]▄█▀▀█▄[/color]   [head=3]From:[/head] [signature], ERT Leader.
+║ [color=#3c9751]▀████▀[/color]   [color=#185e98][head=3]Стандартный бланк служебной записки NCC[/head][/color]
+║ [color=#3c9751]▄█▀▀█▄[/color]   [head=3]From:[/head] [signature], командир ОБР.
 ╟──────────────────────────────────────
-║ [italic]"We'll lead you to safety!"[/italic]
+║ [italic]«Мы выведем вас в безопасное место!»[/italic]
 ╚══════════════════════════════════════[/color]
 
     [form]

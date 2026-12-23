@@ -1,10 +1,10 @@
-# Security Clown Memo
+# Служебная записка клоуна СБ
 [color=#9b013a]▄▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 █   [color=#b5294e]██▀▀██[/color]   [head=2][bolditalic]AEGIS Security Consolidated[/bolditalic][/head]
-█   [color=#0000]░░[/color][color=#b5294e]██[/color][color=#0000]░░[/color]   [color=#b5294e][head=3]DOC-MEM Security Agent Memo[/head][/color]
-█   [color=#b5294e]▀▄▄▄▄▀[/color]   [head=3]From:[/head] [signature], Security Clown.
+█   [color=#0000]░░[/color][color=#b5294e]██[/color][color=#0000]░░[/color]   [color=#b5294e][head=3]DOC-MEM Бланк служебной записки службы безопасности[/head][/color]
+█   [color=#b5294e]▀▄▄▄▄▀[/color]   [head=3]From:[/head] [signature], клоун СБ.
 █▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
-█   [italic]"What did the SecOff use to arrest the Boxer? Fisticuffs!"[/italic]
+█   [italic]«Чем офицер безопасности арестовал боксёра? Кулаками!»[/italic]
 ▀▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄[/color]
 
     [form]

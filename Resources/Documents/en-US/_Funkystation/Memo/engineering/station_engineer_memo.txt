@@ -1,10 +1,10 @@
-# Station Engineer Memo
+# Служебная записка станционного инженера
 [color=#1b67a5]╔══════════════════════════════════════
 ║ [color=#0000]░░[/color][color=#e4a258]▄▀[/color][color=#0000]░░[/color]   [head=2]NANOTRASEN[/head]
-║ [color=#0000]░[/color][color=#e4a258]▄█▄▄▀[/color]   [color=#e4a258][head=3]ENG Standard Memo Template[/head][/color]
-║ [color=#e4a258]██▀[/color][color=#0000]░░░[/color]   [head=3]From:[/head] [signature], Station Engineer.
+║ [color=#0000]░[/color][color=#e4a258]▄█▄▄▀[/color]   [color=#e4a258][head=3]Стандартный бланк служебной записки инженерного отдела[/head][/color]
+║ [color=#e4a258]██▀[/color][color=#0000]░░░[/color]   [head=3]From:[/head] [signature], инженер.
 ╟──────────────────────────────────────
-║ [italic]"Did you try turning it off and back on again?"[/italic]
+║ [italic]«Вы пробовали выключить и снова включить?»[/italic]
 ╚══════════════════════════════════════[/color]
 
     [form]

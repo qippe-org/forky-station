@@ -1,10 +1,10 @@
-# Musician Memo
+# Служебная записка музыканта
 [color=#1b67a5]╔══════════════════════════════════════
 ║ [color=#0000]░░░[/color][color=#74823e]██▄[/color]   [head=2]NANOTRASEN[/head]
-║ [color=#0000]░░░[/color][color=#74823e]█[/color][color=#0000]░[/color][color=#74823e]▀[/color]   [color=#74823e][head=3]SRV Standard Memo Template[/head][/color]
-║ [color=#0000]░[/color][color=#74823e]██▀[/color][color=#0000]░░[/color]   [head=3]From:[/head] [signature], Musician.
+║ [color=#0000]░░░[/color][color=#74823e]█[/color][color=#0000]░[/color][color=#74823e]▀[/color]   [color=#74823e][head=3]Стандартный бланк служебной записки сервиса[/head][/color]
+║ [color=#0000]░[/color][color=#74823e]██▀[/color][color=#0000]░░[/color]   [head=3]From:[/head] [signature], музыкант.
 ╟──────────────────────────────────────
-║ [italic]"A good song never dies!"[/italic]
+║ [italic]«Хорошая песня никогда не умирает!»[/italic]
 ╚══════════════════════════════════════[/color]
 
     [form]

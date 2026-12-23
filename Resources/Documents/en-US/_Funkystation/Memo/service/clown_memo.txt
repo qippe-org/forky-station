@@ -1,10 +1,10 @@
-# Clown Memo
+# Служебная записка клоуна
 [color=#1b67a5]╔══════════════════════════════════════
 ║ [color=#0000]░[/color][color=#9052bc]█[/color][color=#0000]░░[/color][color=#f1641f]█[/color][color=#0000]░[/color]   [head=2]NANOTRASEN[/head]
-║ [color=#0000]░░[/color][color=#b12023]██[/color][color=#0000]░░[/color]   [color=#74823e][head=3]SRV Standard Memo Template[/head][/color]
-║ [color=#4572e3]▀[/color][color=#00B9C1]▄[/color][color=#8fd032]▄▄[/color][color=#CDCA0E]▄[/color][color=#f8c53a]▀[/color]   [head=3]From:[/head] [signature], Clown.
+║ [color=#0000]░░[/color][color=#b12023]██[/color][color=#0000]░░[/color]   [color=#74823e][head=3]Стандартный бланк служебной записки сервиса[/head][/color]
+║ [color=#4572e3]▀[/color][color=#00B9C1]▄[/color][color=#8fd032]▄▄[/color][color=#CDCA0E]▄[/color][color=#f8c53a]▀[/color]   [head=3]From:[/head] [signature], клоун.
 ╟──────────────────────────────────────
-║ [italic]"Orange you glad I didn't say, 'Banana?'"[/italic]
+║ [italic]«Что ты „апельсин“ увидел, слыша моё „банан“?»[/italic]
 ╚══════════════════════════════════════[/color]
 
     [form]

@@ -1,10 +1,10 @@
-# Unknown Memo
+# Неизвестная служебная записка
 [color=#1b67a5]╪═══===═══════≈≈≈══════════════════════
 │ [color=#0000]░░░░░░[/color]   [head=2][mono]NAN[/mono]0T2ASEΝNΝ[/head]
-║ [color=#0000]░░░░░░[/color]   [color=#373334][head=3]æ€™ Standard Memo Template[/head][/color]
-║ [color=#0000]░░░░░░[/color]   [head=3]From:[/head] [signature], Unknown.
+║ [color=#0000]░░░░░░[/color]   [color=#373334][head=3]æ€™ Стандартный бланк служебной записки[/head][/color]
+║ [color=#0000]░░░░░░[/color]   [head=3]From:[/head] [signature], Неизвестно.
 ╣──▬─▬▬────▬──▬─▬────▬────▬────▬──
-│ [italic] 	“There was an error while loading: Occupation.Quote:...„[/italic]
+│ [italic]«При загрузке произошла ошибка: Occupation.Quote:...»[/italic]
 ╖═════════≈≈≈════════════════===═══════[/color]
 
     [form]

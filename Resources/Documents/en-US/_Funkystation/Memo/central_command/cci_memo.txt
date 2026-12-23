@@ -1,10 +1,10 @@
-# CentComm Intern Memo
+# Служебная записка стажёра ЦК
 [color=#1b67a5]╔══════════════════════════════════════
 ║ [color=#3c9751]▄▀▀[/color][color=#0000]░░░[/color]   [head=2]NANOTRASEN[/head]
-║ [color=#3c9751]▀▄▄▀█▀[/color]   [color=#3c9751][head=3]NCC Standard Memo Template[/head][/color]
-║ [color=#0000]░░░[/color][color=#3c9751]▄█▄[/color]   [head=3]From:[/head] [signature], CC Intern.
+║ [color=#3c9751]▀▄▄▀█▀[/color]   [color=#3c9751][head=3]Стандартный бланк служебной записки NCC[/head][/color]
+║ [color=#0000]░░░[/color][color=#3c9751]▄█▄[/color]   [head=3]From:[/head] [signature], стажёр ЦК.
 ╟──────────────────────────────────────
-║ [italic]"I'm not even getting paid for this."[/italic]
+║ [italic]«Мне даже за это не платят».[/italic]
 ╚══════════════════════════════════════[/color]
 
     [form]

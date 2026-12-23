@@ -1,10 +1,10 @@
-# Medical Doctor Memo
+# Служебная записка врача
 [color=#1b67a5]╔══════════════════════════════════════
 ║ [color=#0000]░░[/color][color=#3cafd6]██[/color][color=#0000]░░[/color]   [head=2]NANOTRASEN[/head]
-║ [color=#3cafd6]██████[/color]   [color=#3cafd6][head=3]MED Standard Memo Template[/head][/color]
-║ [color=#0000]░░[/color][color=#3cafd6]██[/color][color=#0000]░░[/color]   [head=3]From:[/head] [signature], Medical Doctor.
+║ [color=#3cafd6]██████[/color]   [color=#3cafd6][head=3]Стандартный бланк служебной записки медотдела[/head][/color]
+║ [color=#0000]░░[/color][color=#3cafd6]██[/color][color=#0000]░░[/color]   [head=3]From:[/head] [signature], врач.
 ╟──────────────────────────────────────
-║ [italic]"Quality care at an affordable* price!"[/italic]
+║ [italic]«Качественная помощь по доступной* цене!»[/italic]
 ╚══════════════════════════════════════[/color]
 
     [form]

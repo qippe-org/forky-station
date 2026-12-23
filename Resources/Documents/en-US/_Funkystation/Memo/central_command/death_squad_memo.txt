@@ -1,10 +1,10 @@
-# Death Squad Memo
+# Служебная записка эскадрона смерти
 [color=#1b67a5]╔══════════════════════════════════════
 ║ [color=#000000]▀▄[/color][color=#0000]░░[/color][color=#000000]▄▀[/color]   [head=2]NANOTRASEN[/head]
-║ [color=#0000]░░[/color][color=#000000]██[/color][color=#0000]░░[/color]   [color=#3c9751][head=3]NCC Standard Memo Template[/head][/color]
-║ [color=#000000]▄▀[/color][color=#0000]░░[/color][color=#000000]▀▄[/color]   [head=3]From:[/head] [signature], Death Squad.
+║ [color=#0000]░░[/color][color=#000000]██[/color][color=#0000]░░[/color]   [color=#3c9751][head=3]Стандартный бланк служебной записки NCC[/head][/color]
+║ [color=#000000]▄▀[/color][color=#0000]░░[/color][color=#000000]▀▄[/color]   [head=3]From:[/head] [signature], эскадрон смерти.
 ╟──────────────────────────────────────
-║ [italic]"Please line up against the wall in an orderly fashion."[/italic]
+║ [italic]«Пожалуйста, встаньте у стены по порядку».[/italic]
 ╚══════════════════════════════════════[/color]
 
     [form]

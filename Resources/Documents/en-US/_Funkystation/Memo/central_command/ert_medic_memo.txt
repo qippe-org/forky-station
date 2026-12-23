@@ -1,10 +1,10 @@
-# ERT Medic Memo
+# Служебная записка медика ОБР
 [color=#1b67a5]╔══════════════════════════════════════
 ║ [color=#3c9751]▄[/color][color=#0000]░[/color][color=#3c9751]██[/color][color=#0000]░[/color][color=#3c9751]▄[/color]   [head=2]NANOTRASEN[/head]
-║ [color=#0000]░[/color][color=#3c9751]████[/color][color=#0000]░[/color]   [color=#3cafd6][head=3]NCC Standard Memo Template[/head][/color]
-║ [color=#3c9751]▀[/color][color=#0000]░[/color][color=#3c9751]██[/color][color=#0000]░[/color][color=#3c9751]▀[/color]   [head=3]From:[/head] [signature], ERT Medic.
+║ [color=#0000]░[/color][color=#3c9751]████[/color][color=#0000]░[/color]   [color=#3cafd6][head=3]Стандартный бланк служебной записки NCC[/head][/color]
+║ [color=#3c9751]▀[/color][color=#0000]░[/color][color=#3c9751]██[/color][color=#0000]░[/color][color=#3c9751]▀[/color]   [head=3]From:[/head] [signature], медик ОБР.
 ╟──────────────────────────────────────
-║ [italic]"Please do not obstruct emergency medical personnel."[/italic]
+║ [italic]«Пожалуйста, не препятствуйте работе экстренного медицинского персонала».[/italic]
 ╚══════════════════════════════════════[/color]
 
     [form]

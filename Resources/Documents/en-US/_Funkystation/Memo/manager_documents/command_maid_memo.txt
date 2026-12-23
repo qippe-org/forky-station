@@ -1,10 +1,10 @@
-# Command Maid Memo
+# Служебная записка горничной командования
 [color=#1b67a5]╔══════════════════════════════════════
 ║ [color=#0000]░░░░[/color][color=#185e98]▄▀[/color]   [head=2]NANOTRASEN[/head]
-║ [color=#185e98]▄▄▄▀[/color][color=#0000]░░[/color]   [color=#185e98][head=3]CMD Standard Memo Template[/head][/color]
-║ [color=#185e98]▄▀█[/color][color=#0000]░░░[/color]   [head=3]From:[/head] [signature], Command Maid.
+║ [color=#185e98]▄▄▄▀[/color][color=#0000]░░[/color]   [color=#185e98][head=3]Стандартный бланк служебной записки командования[/head][/color]
+║ [color=#185e98]▄▀█[/color][color=#0000]░░░[/color]   [head=3]From:[/head] [signature], горничная командования.
 ╟──────────────────────────────────────
-║ [italic]"We clean after you so you can clean after the crew!"[/italic]
+║ [italic]«Мы убираем за вами, чтобы вы могли убирать за экипажем!»[/italic]
 ╚══════════════════════════════════════[/color]
 
     [form]

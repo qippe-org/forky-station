@@ -1,10 +1,10 @@
-# ERT Chaplain Memo
+# Служебная записка священника ОБР
 [color=#1b67a5]╔══════════════════════════════════════
 ║ [color=#0000]░░[/color][color=#3c9751]▄█[/color][color=#0000]░░[/color]   [head=2]NANOTRASEN[/head]
-║ [color=#0000]░░[/color][color=#3c9751]▄▄[/color][color=#0000]░░[/color]   [color=#74823e][head=3]NCC Standard Memo Template[/head][/color]
-║ [color=#3c9751]█▄██▄█[/color]   [head=3]From:[/head] [signature], ERT Chaplain.
+║ [color=#0000]░░[/color][color=#3c9751]▄▄[/color][color=#0000]░░[/color]   [color=#74823e][head=3]Стандартный бланк служебной записки NCC[/head][/color]
+║ [color=#3c9751]█▄██▄█[/color]   [head=3]From:[/head] [signature], священник ОБР.
 ╟──────────────────────────────────────
-║ [italic]"Make peace with your god while you have time."[/italic]
+║ [italic]«Примиритесь со своим богом, пока есть время».[/italic]
 ╚══════════════════════════════════════[/color]
 
     [form]

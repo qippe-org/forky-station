@@ -1,10 +1,10 @@
-# Executive Officer Memo
+# Служебная записка старшего офицера
 [color=#1b67a5]╔══════════════════════════════════════
 ║ [color=#0000]░[/color][color=#185e98]▄██▄[/color][color=#0000]░[/color]   [head=2]NANOTRASEN[/head]
-║ [color=#0000]░[/color][color=#185e98]████[/color][color=#0000]░[/color]   [color=#bda499][head=3]IA Standard Memo Template[/head][/color]
-║ [color=#185e98]▄▄██▄▄[/color]   [head=3]From:[/head] [signature], Executive Officer.
+║ [color=#0000]░[/color][color=#185e98]████[/color][color=#0000]░[/color]   [color=#bda499][head=3]Стандартный бланк служебной записки внутренних дел[/head][/color]
+║ [color=#185e98]▄▄██▄▄[/color]   [head=3]From:[/head] [signature], исполнительный директор.
 ╟──────────────────────────────────────
-║ [italic]"Ask me about my forms!"[/italic]
+║ [italic]«Спросите меня о моих бланках!»[/italic]
 ╚══════════════════════════════════════[/color]
 
     [form]

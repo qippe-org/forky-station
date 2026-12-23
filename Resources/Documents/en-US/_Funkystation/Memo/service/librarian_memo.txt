@@ -1,10 +1,10 @@
-# Librarian Memo
+# Служебная записка библиотекаря
 [color=#1b67a5]╔══════════════════════════════════════
 ║ [color=#74823e]▄▀▀▀▀[/color][color=#0000]░[/color]   [head=2]NANOTRASEN[/head]
-║ [color=#74823e]█████[/color][color=#0000]░[/color]   [color=#74823e][head=3]SRV Standard Memo Template[/head][/color]
-║ [color=#74823e]▀████[/color][color=#0000]░[/color]   [head=3]From:[/head] [signature], Librarian.
+║ [color=#74823e]█████[/color][color=#0000]░[/color]   [color=#74823e][head=3]Стандартный бланк служебной записки сервиса[/head][/color]
+║ [color=#74823e]▀████[/color][color=#0000]░[/color]   [head=3]From:[/head] [signature], библиотекарь.
 ╟──────────────────────────────────────
-║ [italic]"Don't forget to return your books!"[/italic]
+║ [italic]«Не забудьте вернуть свои книги!»[/italic]
 ╚══════════════════════════════════════[/color]
 
     [form]

@@ -1,10 +1,10 @@
-# Internal Affairs Agent Memo
+# Служебная записка агента внутренних дел
 [color=#1b67a5]╔══════════════════════════════════════
 ║ [color=#0000]░░[/color][color=#bda499]▄█▀█[/color]   [head=2]NANOTRASEN[/head]
-║ [color=#0000]░[/color][color=#bda499]▄▀▄█▀[/color]   [color=#bda499][head=3]IAB Standard Memo Template[/head][/color]
-║ [color=#bda499]▄▀▀[/color][color=#0000]░░░[/color]   [head=3]From:[/head] [signature], IAA.
+║ [color=#0000]░[/color][color=#bda499]▄▀▄█▀[/color]   [color=#bda499][head=3]Стандартный бланк служебной записки отдела внутренних дел[/head][/color]
+║ [color=#bda499]▄▀▀[/color][color=#0000]░░░[/color]   [head=3]From:[/head] [signature], агент внутренних дел.
 ╟──────────────────────────────────────
-║ [italic]"These procedures are standardized for a reason."[/italic]
+║ [italic]«Эти процедуры стандартизированы не просто так».[/italic]
 ╚══════════════════════════════════════[/color]
 
     [form]

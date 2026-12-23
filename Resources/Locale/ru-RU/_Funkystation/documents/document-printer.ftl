@@ -7,7 +7,7 @@ document-printer-locked-tooltip = Требуется: {$access}
 document-printer-copy-empty = Бумага не вставлена.
 document-printer-copy-inserted = Вставлено {$name}
 document-printer-copy-unknown-paper = Неизвестный документ
-document-printer-copy-button = Copy
+document-printer-copy-button = Копировать
 document-printer-eject-button = Извлечь
 
 document-printer-jammed = Зажатие бумаги! Требуется техническое обслуживание.
@@ -26,6 +26,7 @@ doc-category-medical = Медицинские
 doc-category-logistics = Логистические
 doc-category-research = Р&Д
 doc-category-ia = Внутренние дела
+funky-doc-category-memo = Заметки
 doc-category-misc = Прочее
 doc-category-contraband = Синдикат
 doc-category-unregulated-forms = Нерегулируемые

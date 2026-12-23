@@ -1,10 +1,10 @@
-# Automa Memo
+# Служебная записка Аутомы
 [color=#1b67a5]╔══════════════════════════════════════
 ║ [color=#0000]░░[/color][color=#5b97bc]▀▄▀[/color][color=#0000]░[/color]   [head=2]NANOTRASEN[/head]
-║ [color=#0000]░[/color][color=#5b97bc]█▀█▀█[/color]   [color=#5b97bc][head=3]SIL Standard Memo Template[/head][/color]
-║ [color=#0000]░[/color][color=#5b97bc]▀███▀[/color]   [head=3]FROM:[/head] [signature], AUTOMA.
+║ [color=#0000]░[/color][color=#5b97bc]█▀█▀█[/color]   [color=#5b97bc][head=3]Стандартный бланк служебной записки NCC[/head][/color]
+║ [color=#0000]░[/color][color=#5b97bc]▀███▀[/color]   [head=3]FROM:[/head] [signature], АУТОМА.
 ╟──────────────────────────────────────
-║ [italic]"ASK ME ABOUT MY LAWS!"[/italic]
+║ [italic]«СПРОСИТЕ МЕНЯ О МОИХ ЗАКОНАХ!»[/italic]
 ╚══════════════════════════════════════[/color]
 
     [form]

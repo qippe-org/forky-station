@@ -1,10 +1,10 @@
-# Cargo Technician Memo
+# Служебная записка грузчика
 [color=#1b67a5]╔══════════════════════════════════════
 ║ [color=#0000]░░░░░░[/color]   [head=2]NANOTRASEN[/head]
-║ [color=#0000]░[/color][color=#a66b33]█▀▀█[/color][color=#0000]░[/color]   [color=#a66b33][head=3]LOG Standard Memo Template[/head][/color]
-║ [color=#0000]░[/color][color=#a66b33]████[/color][color=#0000]░[/color]   [head=3]From:[/head] [signature], Cargo Technician.
+║ [color=#0000]░[/color][color=#a66b33]█▀▀█[/color][color=#0000]░[/color]   [color=#a66b33][head=3]Стандартный бланк служебной записки отдела логистики[/head][/color]
+║ [color=#0000]░[/color][color=#a66b33]████[/color][color=#0000]░[/color]   [head=3]From:[/head] [signature], грузчик.
 ╟──────────────────────────────────────
-║ [italic]"We put the 'fun' in 'no refunds!'"[/italic]
+║ [italic]«Мы вкладываем „веселье“ в „возврат средств не предусмотрен!“»[/italic]
 ╚══════════════════════════════════════[/color]
 
     [form]

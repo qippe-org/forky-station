@@ -1,10 +1,10 @@
-# Technical Assistant Memo
+# Служебная записка технического ассистента
 [color=#1b67a5]╔══════════════════════════════════════
 ║ [color=#e4a258]▀▀██▀▀[/color]   [head=2]NANOTRASEN[/head]
-║ [color=#0000]░░[/color][color=#e4a258]██[/color][color=#0000]░░[/color]   [color=#e4a258][head=3]ENG Standard Memo Template[/head][/color]
-║ [color=#0000]░░[/color][color=#e4a258]██[/color][color=#0000]░░[/color]   [head=3]From:[/head] [signature], Technical Assistant.
+║ [color=#0000]░░[/color][color=#e4a258]██[/color][color=#0000]░░[/color]   [color=#e4a258][head=3]Стандартный бланк служебной записки инженерного отдела[/head][/color]
+║ [color=#0000]░░[/color][color=#e4a258]██[/color][color=#0000]░░[/color]   [head=3]From:[/head] [signature], технический ассистент.
 ╟──────────────────────────────────────
-║ [italic]"A little duct tape goes a long way!"[/italic]
+║ [italic]«Немного клейкой ленты может сделать многое!»[/italic]
 ╚══════════════════════════════════════[/color]
 
     [form]

@@ -1,10 +1,10 @@
-# Dispatcher Memo
+# Служебная записка диспетчера
 [color=#9b013a]▄▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀
 █   [color=#b5294e]▀[/color][color=#0000]░[/color][color=#b5294e]██[/color][color=#0000]░░[/color]   [head=2][bolditalic]AEGIS Security Consolidated[/bolditalic][/head]
-█   [color=#b5294e]██████[/color]   [color=#b5294e][head=3]DOC-MEM Security Agent Memo[/head][/color]
-█   [color=#0000]░░[/color][color=#b5294e]██[/color][color=#0000]░[/color][color=#b5294e]▄[/color]   [head=3]From:[/head] [signature], Dispatcher.
+█   [color=#b5294e]██████[/color]   [color=#b5294e][head=3]DOC-MEM Бланк служебной записки службы безопасности[/head][/color]
+█   [color=#0000]░░[/color][color=#b5294e]██[/color][color=#0000]░[/color][color=#b5294e]▄[/color]   [head=3]From:[/head] [signature], диспетчер.
 █▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬▬
-█   [italic]"Smile! You're on camera!"[/italic]
+█   [italic]«Улыбнитесь! Вы в объективе камеры!»[/italic]
 ▀▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄[/color]
 
     [form]
