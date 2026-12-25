@@ -29,6 +29,8 @@ namespace Content.Client.Viewport
         [Dependency] private IInputManager _inputManager = default!;
         [Dependency] private IPrototypeManager _prototypeManager = default!;
         [Dependency] private IConfigurationManager _cfg = default!;
+        [Dependency] private IEyeManager _eyeManager = default!;
+        [Dependency] private Content.Client._Qippe.PhotoMode.PhotoModeZoomManager _photoModeZoom = default!;
 
         // Internal viewport creation is deferred.
         private IClydeViewport? _viewport;
@@ -158,6 +160,23 @@ namespace Content.Client.Viewport
                 return;
 
             _inputManager.ViewportKeyEvent(this, args);
+        }
+
+        protected override void MouseWheel(GUIMouseWheelEventArgs args)
+        {
+            base.MouseWheel(args);
+
+            if (args.Handled)
+                return;
+
+            // Only the main gameplay viewport drives photo mode zoom; tabletop and camera viewports keep their
+            // own wheel handling.
+            if (!ReferenceEquals(_eyeManager.MainViewport, this))
+                return;
+
+            // Consumed only while photo mode is active; otherwise the wheel event bubbles as usual.
+            if (_photoModeZoom.ZoomByWheel(args.Delta.Y))
+                args.Handle();
         }
 
         protected override void Draw(IRenderHandle handle)

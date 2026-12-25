@@ -1,5 +1,6 @@
 using Content.Client._Funkystation.Explosion; // Funky RMC explosions
 using Content.Client._Qippe.Overlays;
+using Content.Client._Qippe.PhotoMode;
 using Content.Client._Qippe.UiBackdrop;
 using Content.Client.Administration.Managers;
 using Content.Client.Changelog;
@@ -60,6 +61,7 @@ namespace Content.Client.Entry
         [Dependency] private IConfigurationManager _configManager = default!;
         [Dependency] private IStylesheetManager _stylesheetManager = default!;
         [Dependency] private IScreenshotHook _screenshotHook = default!;
+        [Dependency] private PhotoModePresetManager _photoModePresetManager = default!;
         [Dependency] private FullscreenHook _fullscreenHook = default!;
         [Dependency] private ChangelogManager _changelogManager = default!;
         [Dependency] private ViewportManager _viewportManager = default!;
@@ -139,6 +141,7 @@ namespace Content.Client.Entry
             _componentFactory.GenerateNetIds();
             _adminManager.Initialize();
             _screenshotHook.Initialize();
+            _photoModePresetManager.Initialize();
             _fullscreenHook.Initialize();
             _changelogManager.Initialize();
             _viewportManager.Initialize();
@@ -231,6 +234,12 @@ namespace Content.Client.Entry
             {
                 _stateManager.RequestStateChange<MainScreen>();
             }
+        }
+
+        public override void Shutdown()
+        {
+            _photoModePresetManager.Shutdown();
+            base.Shutdown();
         }
 
         public override void Update(ModUpdateLevel level, FrameEventArgs frameEventArgs)

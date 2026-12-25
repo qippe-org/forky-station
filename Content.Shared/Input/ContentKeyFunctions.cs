@@ -62,6 +62,11 @@ namespace Content.Shared.Input
         public static readonly BoundKeyFunction OpenAdminMenu = "OpenAdminMenu";
         public static readonly BoundKeyFunction TakeScreenshot = "TakeScreenshot";
         public static readonly BoundKeyFunction TakeScreenshotNoUI = "TakeScreenshotNoUI";
+        // _Qippe - photo mode
+        public static readonly BoundKeyFunction TogglePhotoMode = "TogglePhotoMode";
+        public static readonly BoundKeyFunction PhotoModePresetNext = "PhotoModePresetNext";
+        public static readonly BoundKeyFunction PhotoModePresetPrevious = "PhotoModePresetPrevious";
+        public static readonly BoundKeyFunction PhotoModeZoomHold = "PhotoModeZoomHold";
         public static readonly BoundKeyFunction ToggleFullscreen = "ToggleFullscreen";
         public static readonly BoundKeyFunction Point = "Point";
         public static readonly BoundKeyFunction ZoomOut = "ZoomOut";

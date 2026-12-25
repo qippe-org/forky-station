@@ -34,6 +34,18 @@ binds:
   type: Toggle
   mod1: Shift
   key: F4
+- function: TogglePhotoMode
+  type: Toggle
+  key: F4
+- function: PhotoModePresetNext
+  type: State
+  key: E
+- function: PhotoModePresetPrevious
+  type: State
+  key: Q
+- function: PhotoModeZoomHold
+  type: State
+  key: MouseMiddle
 - function: MoveUp
   type: State
   key: W

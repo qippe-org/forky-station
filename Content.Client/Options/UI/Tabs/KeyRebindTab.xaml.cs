@@ -25,6 +25,7 @@ namespace Content.Client.Options.UI.Tabs
         {
             EngineKeyFunctions.ShowDebugMonitors,
             EngineKeyFunctions.HideUI,
+            ContentKeyFunctions.TogglePhotoMode,
         };
 
         [Dependency] private IInputManager _inputManager = default!;
@@ -252,6 +253,10 @@ namespace Content.Client.Options.UI.Tabs
             AddHeader("ui-options-header-misc");
             AddButton(ContentKeyFunctions.TakeScreenshot);
             AddButton(ContentKeyFunctions.TakeScreenshotNoUI);
+            AddButton(ContentKeyFunctions.TogglePhotoMode);
+            AddButton(ContentKeyFunctions.PhotoModePresetNext);
+            AddButton(ContentKeyFunctions.PhotoModePresetPrevious);
+            AddButton(ContentKeyFunctions.PhotoModeZoomHold);
             AddButton(ContentKeyFunctions.ToggleFullscreen);
 
             AddHeader("ui-options-header-hotbar");

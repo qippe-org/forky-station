@@ -231,6 +231,10 @@ ui-options-function-escape-context = Close recent window or toggle game menu
 
 ui-options-function-take-screenshot = Take screenshot
 ui-options-function-take-screenshot-no-ui = Take screenshot (without UI)
+ui-options-function-toggle-photo-mode = Toggle photo mode
+ui-options-function-photo-mode-preset-next = Next photo preset
+ui-options-function-photo-mode-preset-previous = Previous photo preset
+ui-options-function-photo-mode-zoom-hold = Photo mode zoom (hold)
 ui-options-function-toggle-fullscreen = Toggle fullscreen
 
 ui-options-function-editor-place-object = Place object

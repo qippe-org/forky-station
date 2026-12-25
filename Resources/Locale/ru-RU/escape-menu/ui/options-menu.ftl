@@ -176,7 +176,7 @@ ui-options-function-alt-activate-item-in-world = Альтернативно ис
 ui-options-function-drop = Положить предмет
 ui-options-function-examine-entity = Осмотреть
 ui-options-function-swap-hands = Поменять руки
-ui-options-function-swap-hands-reverse = Swap hands (other direction)
+ui-options-function-swap-hands-reverse = Поменять руки (другое направление)
 ui-options-function-move-stored-item = Переместить хранящийся объект
 ui-options-function-rotate-stored-item = Повернуть хранящийся объект
 ui-options-function-save-item-location = Сохранить расположение объекта
@@ -231,6 +231,10 @@ ui-options-function-escape-context = Закрыть текущее окно ил
 
 ui-options-function-take-screenshot = Сделать скриншот
 ui-options-function-take-screenshot-no-ui = Сделать скриншот (без интерфейса)
+ui-options-function-toggle-photo-mode = Переключить фото-режим
+ui-options-function-photo-mode-preset-next = Следующий пресет
+ui-options-function-photo-mode-preset-previous = Предыдущий пресет
+ui-options-function-photo-mode-zoom-hold = Приближение в фото-режиме (удерживание)
 ui-options-function-toggle-fullscreen = Переключить полноэкранный режим
 
 ui-options-function-editor-place-object = Разместить объект

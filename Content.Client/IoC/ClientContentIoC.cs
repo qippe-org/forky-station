@@ -1,5 +1,6 @@
 using Content.Client._Funkystation.Outline;
 using Content.Client._Funkystation.Radio;
+using Content.Client._Qippe.PhotoMode;
 using Content.Client._RMC14.Chat;
 using Content.Client.Administration.Managers;
 using Content.Client.Audio.Midi;
@@ -76,6 +77,8 @@ namespace Content.Client.IoC
             collection.Register<CMChatSystem>(); // funky
             collection.Register<InteractionOutlineColorManager>(); // funky
             collection.Register<RadioChannelColorManager>(); // funky - radio channel color presets
+            collection.Register<PhotoModeZoomManager>(); // photo mode zoom
+            collection.Register<PhotoModePresetManager>(); // photo mode presets
         }
     }
 }

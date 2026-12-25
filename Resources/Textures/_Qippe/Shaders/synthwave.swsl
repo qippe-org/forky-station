@@ -1,0 +1,303 @@
+light_mode unshaded;
+
+uniform sampler2D SCREEN_TEXTURE;
+uniform sampler2D lineNoiseTexture;
+uniform sampler2D randomTexture;
+uniform highp float uSignalScale;
+
+highp vec3 sampleImage(highp vec2 uv)
+{
+    return zTextureSpec(SCREEN_TEXTURE, uv).rgb;
+}
+
+highp float luma(highp vec3 color)
+{
+    return dot(color, vec3(0.2126, 0.7152, 0.0722));
+}
+
+// ---- Helpers ported from lofi.swsl (bloom and ghosting) ----
+
+highp float applyEdgeSafeOffset(highp float uvX, highp float signedOffsetX)
+{
+    if (abs(signedOffsetX) <= 0.0001)
+    {
+        return clamp(uvX, 0.0, 1.0);
+    }
+
+    highp vec2 uResolution = vec2(1.0) / SCREEN_PIXEL_SIZE;
+    highp float sampleUvMarginX = 0.5 / max(uResolution.x, 1.0);
+    highp float room = signedOffsetX < 0.0
+        ? uvX - sampleUvMarginX
+        : (1.0 - sampleUvMarginX) - uvX;
+    highp float attenuation = smoothstep(0.0, abs(signedOffsetX) * 4.0 + sampleUvMarginX * 2.0, room);
+    return clamp(uvX + signedOffsetX * attenuation, sampleUvMarginX, 1.0 - sampleUvMarginX);
+}
+
+// Lofi's `circle`: the tap direction around the ring used by the signal blur.
+highp vec2 circle(highp float start, highp float points, highp float point)
+{
+    highp float rad = (3.141592 * 2.0 * (1.0 / points)) * (point + start);
+    return vec2(-(0.3 + rad), cos(rad));
+}
+
+// Lofi's `blur`, renamed so it does not read as synthwave's own cinematic blur. A 15-tap ring blur
+// whose radius grows with `distanceValue`; used for the Y / I / Q ghost copies.
+highp vec3 signalBlur(highp vec2 uv, highp float distanceValue)
+{
+    highp vec2 pixelOffset = vec2(distanceValue, 0.0);
+    highp float start = 2.0 / 14.0;
+    highp vec2 scale = 0.66 * 2.6 * 1.45 * pixelOffset.xy;
+
+    highp vec3 sum = vec3(0.0);
+    for (int index = 0; index < 14; index++)
+    {
+        sum += sampleImage(clamp(uv + circle(start, 14.0, float(index)) * scale, vec2(0.0), vec2(1.0)));
+    }
+    sum += sampleImage(clamp(uv, vec2(0.0), vec2(1.0)));
+
+    return sum * (1.0 / 15.0);
+}
+
+// Lofi's `bloom`: 9-tap ring kernel (centre weighted 4, eight neighbours weighted 1, sum / 12).
+highp vec3 bloom(highp vec2 uv, highp float radiusPixels)
+{
+    highp vec2 uResolution = vec2(1.0) / SCREEN_PIXEL_SIZE;
+    highp vec2 texel = vec2(1.0) / uResolution;
+    highp vec2 radius = texel * radiusPixels;
+
+    highp vec3 sum = sampleImage(clamp(uv, vec2(0.0), vec2(1.0))) * 4.0;
+    sum += sampleImage(clamp(uv + vec2(radius.x, 0.0), vec2(0.0), vec2(1.0)));
+    sum += sampleImage(clamp(uv - vec2(radius.x, 0.0), vec2(0.0), vec2(1.0)));
+    sum += sampleImage(clamp(uv + vec2(0.0, radius.y), vec2(0.0), vec2(1.0)));
+    sum += sampleImage(clamp(uv - vec2(0.0, radius.y), vec2(0.0), vec2(1.0)));
+    sum += sampleImage(clamp(uv + radius * vec2(0.75, 0.75), vec2(0.0), vec2(1.0)));
+    sum += sampleImage(clamp(uv + radius * vec2(-0.75, 0.75), vec2(0.0), vec2(1.0)));
+    sum += sampleImage(clamp(uv + radius * vec2(0.75, -0.75), vec2(0.0), vec2(1.0)));
+    sum += sampleImage(clamp(uv + radius * vec2(-0.75, -0.75), vec2(0.0), vec2(1.0)));
+
+    return sum * (1.0 / 12.0);
+}
+
+highp vec2 resolveBlurSampleUv(highp vec2 uv, highp vec2 offset)
+{
+    highp vec2 uResolution = vec2(1.0) / SCREEN_PIXEL_SIZE;
+    highp vec2 margin = 0.5 / max(uResolution, vec2(1.0));
+    highp vec2 edgeRoom = min(uv - margin, (vec2(1.0) - margin) - uv);
+    highp vec2 attenuation = smoothstep(vec2(0.0), abs(offset) * 3.5 + vec2(0.008), edgeRoom);
+    return clamp(uv + offset * attenuation, margin, vec2(1.0) - margin);
+}
+
+void accumulateBlurTap(inout highp vec3 sum, inout highp float totalWeight, highp vec2 uv, highp vec2 offset, highp float weight)
+{
+    sum += sampleImage(resolveBlurSampleUv(uv, offset)) * weight;
+    totalWeight += weight;
+}
+
+highp vec3 cinematicBlur(highp vec2 uv, highp vec2 texel, highp float radiusPixels)
+{
+    highp vec2 radius = texel * radiusPixels;
+    const highp mat2 kernelRotation = mat2(0.9659258, -0.2588190, 0.2588190, 0.9659258);
+    highp vec3 sum = vec3(0.0);
+    highp float totalWeight = 0.0;
+
+    accumulateBlurTap(sum, totalWeight, uv, vec2(0.0), 0.170);
+
+    accumulateBlurTap(sum, totalWeight, uv, kernelRotation * (radius * vec2(0.55, 0.00)), 0.105);
+    accumulateBlurTap(sum, totalWeight, uv, kernelRotation * (radius * vec2(-0.55, 0.00)), 0.105);
+    accumulateBlurTap(sum, totalWeight, uv, kernelRotation * (radius * vec2(0.00, 0.55)), 0.105);
+    accumulateBlurTap(sum, totalWeight, uv, kernelRotation * (radius * vec2(0.00, -0.55)), 0.105);
+
+    accumulateBlurTap(sum, totalWeight, uv, kernelRotation * (radius * vec2(0.82, 0.82)), 0.075);
+    accumulateBlurTap(sum, totalWeight, uv, kernelRotation * (radius * vec2(-0.82, 0.82)), 0.075);
+    accumulateBlurTap(sum, totalWeight, uv, kernelRotation * (radius * vec2(0.82, -0.82)), 0.075);
+    accumulateBlurTap(sum, totalWeight, uv, kernelRotation * (radius * vec2(-0.82, -0.82)), 0.075);
+
+    accumulateBlurTap(sum, totalWeight, uv, kernelRotation * (radius * vec2(1.35, 0.20)), 0.050);
+    accumulateBlurTap(sum, totalWeight, uv, kernelRotation * (radius * vec2(-1.35, 0.20)), 0.050);
+    accumulateBlurTap(sum, totalWeight, uv, kernelRotation * (radius * vec2(0.20, 1.35)), 0.050);
+    accumulateBlurTap(sum, totalWeight, uv, kernelRotation * (radius * vec2(0.20, -1.35)), 0.050);
+
+    accumulateBlurTap(sum, totalWeight, uv, kernelRotation * (radius * vec2(1.10, 1.10)), 0.040);
+    accumulateBlurTap(sum, totalWeight, uv, kernelRotation * (radius * vec2(-1.10, 1.10)), 0.040);
+    accumulateBlurTap(sum, totalWeight, uv, kernelRotation * (radius * vec2(1.10, -1.10)), 0.040);
+    accumulateBlurTap(sum, totalWeight, uv, kernelRotation * (radius * vec2(-1.10, -1.10)), 0.040);
+
+    return sum / max(totalWeight, 0.0001);
+}
+
+void fragment()
+{
+    highp vec2 uResolution = vec2(1.0) / SCREEN_PIXEL_SIZE;
+    highp vec2 uv = UV;
+    highp vec2 texel = vec2(1.0) / uResolution;
+    highp vec2 fragCoord = UV * uResolution;
+
+    highp vec3 base = sampleImage(uv);
+    highp vec3 soft = cinematicBlur(uv, texel, 3.8);
+    highp vec3 medium = cinematicBlur(uv, texel, 7.2);
+    highp vec3 wide = cinematicBlur(uv, texel, 12.8);
+
+    highp float baseLuma = luma(base);
+    highp float softLuma = luma(soft);
+    highp float mediumMax = max(medium.r, max(medium.g, medium.b));
+    highp float wideMax = max(wide.r, max(wide.g, wide.b));
+
+    highp float highlightMask = smoothstep(0.52, 0.94, baseLuma);
+
+    // Glow only: a light blend towards the image's own blur, not a replacement of it.
+    highp vec3 baseLifted = mix(base, soft, 0.10);
+    baseLifted = mix(baseLifted, medium, 0.05);
+
+    // Three-way synthwave tint as near-white multipliers: a dusty violet in the shadows and a
+    // faint pink in the highlights. Kept deliberately low in chroma so the palette stays muted
+    // instead of turning purple/pink/magenta areas vivid; the tint shifts hue gently without
+    // erasing the source colours.
+    highp vec3 shadowTint = mix(vec3(1.0), vec3(0.78, 0.66, 1.10), 0.16);
+    highp vec3 midTint = mix(vec3(1.0), vec3(1.05, 0.88, 1.06), 0.16);
+    // Keep the highlight tint close to white: the violet shadow tint already adds blue, and a
+    // stronger blue lift here would push bright areas towards lavender/white.
+    highp vec3 highlightTint = mix(vec3(1.0), vec3(1.00, 0.90, 0.94), 0.18);
+
+    highp vec3 toneTint = mix(shadowTint, midTint, smoothstep(0.06, 0.34, baseLuma));
+    toneTint = mix(toneTint, highlightTint, smoothstep(0.34, 0.94, baseLuma));
+
+    // Soft shoulder: compress values above 0.78 so bright skies and lights roll off instead of
+    // clipping after the tint and contrast below.
+    highp vec3 tinted = baseLifted * toneTint;
+    highp vec3 over = max(tinted - 0.78, vec3(0.0));
+    highp vec3 color = min(tinted, vec3(0.78)) + over / (vec3(1.0) + over * 1.6);
+
+    // Saturation is kept at (slightly below) the source's own level instead of being boosted, so
+    // the violet/pink grade never amplifies already-saturated purples, pinks or magentas. Only a
+    // gentle contrast about mid-grey follows.
+    highp float gradedLuma = luma(color);
+    color = mix(vec3(gradedLuma), color, 0.80);
+    color = (color - 0.45) * 1.05 + 0.45;
+
+    // Magenta/violet blacks: as the source pixel approaches black it is lifted into a desaturated,
+    // dusty violet, fading out through the shadows so mid-tones and highlights keep their own
+    // colours. Driven by the source luminance, so it applies to any dark pixel, not only to the
+    // contrast-clipped ones. The lift is close to grey on purpose, to avoid a vivid neon purple.
+    highp float shadowAmount = 1.0 - smoothstep(0.0, 0.42, baseLuma);
+    color += vec3(0.146, 0.130, 0.172) * shadowAmount;
+
+    // Neon bloom: only light that is actually blown out (above the shoulder) contributes, so the
+    // glow stays on real highlights and emissive lamps instead of veiling the whole picture. Cyan
+    // and magenta alternate with local brightness.
+    highp float glowMask = smoothstep(0.62, 0.98, wideMax) * 0.65
+        + smoothstep(0.55, 0.95, mediumMax) * 0.35;
+    highp vec3 bloomSource = max(wide - vec3(0.56), vec3(0.0));
+    highp vec3 cyanBloom = bloomSource * vec3(0.30, 0.82, 1.00);
+    highp vec3 magentaBloom = bloomSource * vec3(1.10, 0.38, 0.98);
+    highp vec3 bloomColor = mix(cyanBloom, magentaBloom, smoothstep(0.40, 0.95, wideMax));
+    color += bloomColor * glowMask * 0.28;
+
+    // Light atmospheric haze, tinted by local brightness (cool blue in dark areas, pink in bright).
+    highp vec3 hazeTint = mix(vec3(0.18, 0.36, 0.54), vec3(0.90, 0.38, 0.80), smoothstep(0.25, 0.90, softLuma));
+    highp float hazeAmount = smoothstep(0.30, 0.90, wideMax) * 0.05
+        + smoothstep(0.55, 0.95, mediumMax) * 0.04;
+    color = mix(color, hazeTint, hazeAmount);
+
+    // Soft pink roll-off on highlights, kept faint so bright areas stay near-neutral.
+    color = mix(color, mix(color, vec3(1.0, 0.92, 0.97), highlightMask * 0.10), 0.70);
+    color += vec3(0.010, 0.004, 0.011) * highlightMask;
+
+    // Lo-fi ghosting ported from lofi.swsl: line-noise drift splits the picture into three
+    // horizontally displaced, ring-blurred copies (Y, I, Q). Weaving their channels gives lofi's
+    // two echoes: the "dirty leak" (red from the wide left copy, green from the right copy, blue
+    // from the sharp copy) and the "dream ghost" (red from the right copy, green from the centre,
+    // blue from the left copy). Both are strongest in the middle band of the screen, as in lofi.
+    highp vec2 noiseUv = fract(fragCoord / 256.0);
+    highp float lineBase = texture(lineNoiseTexture, noiseUv).r;
+    highp float s = lineBase - texture(lineNoiseTexture, vec2(fract(0.01 + floor(uv.y * 32.0) / 32.0), 0.999)).r;
+    highp float e = min(0.04, pow(max(0.0, cos(uv.y * 4.0 + 0.3) - 0.75) * (lineBase + 0.15), 3.0)) * 6.0;
+    highp float randomSampleX = mod(TIME * 10.0, 256.0) * (1.0 / 256.0);
+    highp float r = texture(randomTexture, vec2(randomSampleX, 0.5)).r * (2.0 * s - 1.0);
+    highp float verticalMask = smoothstep(0.06, 0.22, uv.y) * (1.0 - smoothstep(0.82, 0.98, uv.y));
+    highp float horizontalDrift = e * s * 0.35 + r * 0.006 * verticalMask;
+    highp float signalOffsetX = horizontalDrift * uSignalScale;
+    highp vec2 driftedUv = vec2(applyEdgeSafeOffset(uv.x, signalOffsetX), uv.y);
+
+    highp float d = 0.051 + abs(sin(s / 4.0));
+    highp float c = max(0.0001, 0.0012 * d) * uSignalScale;
+
+    highp vec2 uvY = driftedUv;
+    uvY.x = applyEdgeSafeOffset(uvY.x, -0.0015 * d * uSignalScale);
+    highp vec3 colorY = signalBlur(uvY, c * (0.55 + 0.35 * uvY.x));
+
+    highp vec2 uvI = driftedUv;
+    uvI.x = applyEdgeSafeOffset(uvI.x, 0.0105 * d * uSignalScale);
+    c *= 6.0;
+    highp vec3 colorI = signalBlur(uvI, c);
+
+    highp vec2 uvQ = driftedUv;
+    uvQ.x = applyEdgeSafeOffset(uvQ.x, -0.0055 * d * uSignalScale);
+    c *= 2.5;
+    highp vec3 colorQ = signalBlur(uvQ, c);
+
+    highp vec3 dirtyLeak = vec3(colorQ.r, colorI.g, colorY.b);
+    color = mix(color, dirtyLeak, 0.05 + verticalMask * 0.03 + abs(s) * 0.04);
+    highp vec3 dreamGhost = vec3(colorI.r, colorY.g, colorQ.b) * vec3(1.03, 0.99, 1.06);
+    color = mix(color, dreamGhost, 0.04 + verticalMask * 0.03);
+
+    // Lo-fi ghost echoes over the graded picture. The copy sampled to the right of each pixel
+    // appears displaced to the left and contributes only its green channel (lofi's green "dirty
+    // leak" side); the copy sampled to the left appears displaced to the right and contributes its
+    // red and blue channels (the magenta side of "dream ghost"). Like lofi these are blends toward
+    // the displaced copy, not additions. Each echo is weighted by how much brighter its source is
+    // than the current pixel, so the ghost only shows on the darker side of bright objects (as a
+    // purple/green trail beside lights and high-contrast edges) and never dims the bright object
+    // itself. The purple trail is given the larger weight; the green one is a faint companion.
+    highp float ghostShift = 0.014;
+    highp float ghostBlurPixels = uResolution.x * 0.010;
+    highp vec3 ghostLeft = cinematicBlur(resolveBlurSampleUv(uv, vec2(ghostShift, 0.0)), texel, ghostBlurPixels);
+    highp vec3 ghostRight = cinematicBlur(resolveBlurSampleUv(uv, vec2(-ghostShift, 0.0)), texel, ghostBlurPixels * 1.5);
+    highp float ghostVerticalMask = smoothstep(0.06, 0.22, uv.y) * (1.0 - smoothstep(0.82, 0.98, uv.y));
+    highp float ghostEnvelope = 0.55 + 0.45 * ghostVerticalMask;
+
+    highp vec3 purpleGhost = vec3(ghostRight.r * 1.02, ghostRight.g * 0.52, ghostRight.b * 1.10);
+    highp float purpleGhostWeight = smoothstep(0.03, 0.28, luma(ghostRight) - luma(base)) * ghostEnvelope;
+    color = mix(color, purpleGhost, purpleGhostWeight * 0.62);
+
+    highp vec3 greenGhost = vec3(ghostLeft.r * 0.50, ghostLeft.g * 0.88, ghostLeft.b * 0.60);
+    highp float greenGhostWeight = smoothstep(0.03, 0.28, luma(ghostLeft) - luma(base)) * ghostEnvelope;
+    color = mix(color, greenGhost, greenGhostWeight * 0.22);
+
+    // Lo-fi bloom ported from lofi.swsl: lofi's 9-tap ring bloom with its brightness mask, the
+    // slow warm-pink/cool `dreamTint`, and lofi's bright haze lift. It sits on top of the neon
+    // bloom above, so bright areas now glow softly across the frame as they do in lofi.
+    highp vec3 lofiBloomColor = bloom(driftedUv, 3.8 + d * 24.0);
+    highp float lofiBloomMask = smoothstep(0.16, 0.48, max(lofiBloomColor.r, max(lofiBloomColor.g, lofiBloomColor.b)));
+    highp vec3 dreamTint = mix(
+        vec3(1.10, 0.96, 0.98),
+        vec3(0.96, 1.02, 1.08),
+        0.5 + 0.5 * sin(TIME * 0.14 + uv.y * 2.4)
+    );
+    // The bloom gain and haze lift keep lofi's strengths, but are faded out with `bloomHeadroom`
+    // where the graded pixel is already bright: lofi lets bloom push sunlit areas towards white,
+    // which here would undo the soft shoulder above and re-saturate the picture.
+    highp float bloomHeadroom = 1.0 - smoothstep(0.50, 0.90, max(color.r, max(color.g, color.b)));
+    color += lofiBloomColor * lofiBloomMask * 0.48 * dreamTint * bloomHeadroom;
+
+    highp float lofiHazeMask = smoothstep(0.32, 0.74, max(color.r, max(color.g, color.b)));
+    color = mix(
+        color,
+        color + (lofiBloomColor * 0.24 * dreamTint + vec3(0.070, 0.066, 0.070)) * bloomHeadroom,
+        lofiHazeMask * (0.22 + lofiBloomMask * 0.24)
+    );
+
+    // Bloom light lifts the picture, so pull saturation back a touch afterwards to stay at or
+    // below the pre-bloom low-chroma level (Vaporwave keeps purples/pinks deliberately muted).
+    color = mix(vec3(luma(color)), color, 0.95);
+
+    // Keep the deepest floor in the same muted violet family, then vignette and a slight gamma
+    // shift for a print-like finish.
+    color = mix(vec3(0.104, 0.099, 0.126), color, 0.97);
+
+    highp vec2 centered = uv * 2.0 - 1.0;
+    highp float vignette = pow(clamp(1.0 - dot(centered, centered) * 0.14, 0.0, 1.0), 1.05);
+    color *= mix(0.92, 1.0, vignette);
+
+    color = pow(max(color, vec3(0.0)), vec3(0.97, 0.98, 1.02));
+    COLOR = vec4(clamp(color, 0.0, 1.0), 1.0);
+}

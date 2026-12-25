@@ -88,3 +88,40 @@
     smoke_starting_offset: 0.02
     uv_offset: "0, 0"
     uv_scale: "1, 1"
+
+# Photo mode preset shaders.
+
+- type: shader
+  id: PhotoVhs
+  kind: source
+  path: "/Textures/_Qippe/Shaders/vhs.swsl"
+
+- type: shader
+  id: PhotoLofi
+  kind: source
+  path: "/Textures/_Qippe/Shaders/lofi.swsl"
+
+- type: shader
+  id: PhotoBodycam
+  kind: source
+  path: "/Textures/_Qippe/Shaders/bodycam.swsl"
+
+- type: shader
+  id: PhotoBodycamDamaged
+  kind: source
+  path: "/Textures/_Qippe/Shaders/damaged_bodycam.swsl"
+
+- type: shader
+  id: PhotoVaporwave
+  kind: source
+  path: "/Textures/_Qippe/Shaders/synthwave.swsl"
+
+- type: shader
+  id: PhotoCheapDigicam
+  kind: source
+  path: "/Textures/_Qippe/Shaders/cheap_digicam.swsl"
+
+- type: shader
+  id: PhotoDisposableFilm
+  kind: source
+  path: "/Textures/_Qippe/Shaders/disposable_film.swsl"

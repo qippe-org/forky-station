@@ -30,6 +30,10 @@ namespace Content.Client.Input
             common.AddFunction(ContentKeyFunctions.OpenAHelp);
             common.AddFunction(ContentKeyFunctions.TakeScreenshot);
             common.AddFunction(ContentKeyFunctions.TakeScreenshotNoUI);
+            common.AddFunction(ContentKeyFunctions.TogglePhotoMode);
+            common.AddFunction(ContentKeyFunctions.PhotoModePresetNext);
+            common.AddFunction(ContentKeyFunctions.PhotoModePresetPrevious);
+            common.AddFunction(ContentKeyFunctions.PhotoModeZoomHold);
             common.AddFunction(ContentKeyFunctions.ToggleFullscreen);
             common.AddFunction(ContentKeyFunctions.MoveStoredItem);
             common.AddFunction(ContentKeyFunctions.RotateStoredItem);
@@ -55,7 +59,7 @@ namespace Content.Client.Input
             // ES START
             common.AddFunction(ContentKeyFunctions.ESHoldToFace);
             // ES END
-          
+
             // funky. lets you activate a held item without cancelling placement first.
             var editor = contexts.GetContext("editor");
             editor.AddFunction(ContentKeyFunctions.UseItemInHand);

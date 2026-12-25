@@ -1,0 +1,106 @@
+light_mode unshaded;
+
+uniform sampler2D SCREEN_TEXTURE;
+
+highp float hash12(highp vec2 p)
+{
+    p = mod(p, 4096.0);
+    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
+}
+
+highp vec3 sampleImage(highp vec2 uv)
+{
+    highp vec2 uResolution = vec2(1.0) / SCREEN_PIXEL_SIZE;
+    highp vec2 halfTexel = 0.5 / max(uResolution, vec2(1.0));
+    return zTextureSpec(SCREEN_TEXTURE, clamp(uv, halfTexel, vec2(1.0) - halfTexel)).rgb;
+}
+
+highp float luma(highp vec3 color)
+{
+    return dot(color, vec3(0.2126, 0.7152, 0.0722));
+}
+
+highp vec3 softBlur(highp vec2 uv, highp vec2 texel, highp float radiusPixels)
+{
+    highp vec2 radius = texel * radiusPixels;
+    highp vec3 sum = sampleImage(uv) * 4.0;
+    sum += sampleImage(uv + vec2(radius.x, 0.0)) * 1.5;
+    sum += sampleImage(uv - vec2(radius.x, 0.0)) * 1.5;
+    sum += sampleImage(uv + vec2(0.0, radius.y)) * 1.5;
+    sum += sampleImage(uv - vec2(0.0, radius.y)) * 1.5;
+    sum += sampleImage(uv + radius * vec2(0.7, 0.7));
+    sum += sampleImage(uv + radius * vec2(-0.7, 0.7));
+    sum += sampleImage(uv + radius * vec2(0.7, -0.7));
+    sum += sampleImage(uv + radius * vec2(-0.7, -0.7));
+    return sum * (1.0 / 14.0);
+}
+
+void fragment()
+{
+    highp vec2 uResolution = vec2(1.0) / SCREEN_PIXEL_SIZE;
+    highp vec2 uv = UV;
+    highp vec2 fragCoord = uv * uResolution;
+    highp vec2 texel = vec2(1.0) / uResolution;
+    highp float aspect = uResolution.x / uResolution.y;
+
+    highp vec2 centered = uv * 2.0 - 1.0;
+    centered.x *= aspect;
+    highp float radius = clamp(dot(centered, centered), 0.0, 1.0);
+    highp vec2 dir = normalize(centered + vec2(0.0001));
+    dir.x /= aspect;
+
+    highp vec2 sensorRes = vec2(1180.0, 860.0);
+    highp vec2 sensorUv = mix(uv, (floor(uv * sensorRes) + 0.5) / sensorRes, 0.22);
+
+    highp vec3 base = sampleImage(sensorUv);
+    highp vec3 blur = softBlur(sensorUv, texel, mix(1.0, 2.2, radius));
+    highp vec3 red = sampleImage(sensorUv + dir * mix(0.0008, 0.0040, radius));
+    highp vec3 blue = sampleImage(sensorUv - dir * mix(0.0011, 0.0050, radius));
+
+    highp vec3 color = vec3(red.r, base.g, blue.b);
+    color += (base - blur) * 1.42;
+
+    highp float edgeMask = smoothstep(0.08, 0.92, radius);
+    color.rb += vec2(0.03, 0.05) * edgeMask * abs(base.r - base.b);
+
+    highp vec3 bloom = softBlur(sensorUv, texel, mix(2.6, 6.5, radius));
+    highp float highlight = smoothstep(0.62, 0.92, max(base.r, max(base.g, base.b)));
+    color += bloom * highlight * vec3(0.18, 0.12, 0.24);
+    color = mix(color, vec3(1.0, 0.98, 0.95), highlight * 0.22);
+
+    highp float flashLift = smoothstep(0.44, 0.88, luma(base));
+    color += vec3(0.08, 0.06, 0.04) * flashLift;
+
+    highp vec3 posterized = vec3(
+        floor(color.r * 52.0) / 52.0,
+        floor(color.g * 60.0) / 60.0,
+        floor(color.b * 46.0) / 46.0
+    );
+    color = mix(color, posterized, 0.20);
+    color *= vec3(1.07, 1.00, 0.94);
+    color = mix(vec3(luma(color)), color, 1.10);
+    color = clamp(color * 1.08 - 0.018, 0.0, 1.0);
+
+    // Sensor noise: fine luminance grain plus coarser chroma speckle, re-seeded every 24 fps frame so it
+    // reads as live sensor noise instead of a static pattern. Applied after the tone grading so the
+    // posterize and clamp steps do not swallow it, and weighted towards shadows and midtones, where a
+    // small cheap sensor is noisiest.
+    highp float noiseFrame = floor(TIME * 24.0);
+    highp float grainPixel = hash12(fragCoord + vec2(noiseFrame * 17.0, noiseFrame * 31.0)) - 0.5;
+    highp float grainClump = hash12(floor(fragCoord * 0.5) + vec2(noiseFrame * 11.0, noiseFrame * 23.0)) - 0.5;
+    highp vec2 chromaCell = floor(fragCoord * 0.5) + vec2(noiseFrame * 13.0, noiseFrame * 29.0);
+    highp vec3 chromaNoise = vec3(
+        hash12(chromaCell + vec2(1.0, 0.0)),
+        hash12(chromaCell + vec2(0.0, 1.0)),
+        hash12(chromaCell + vec2(2.0, 2.0))
+    ) - 0.5;
+
+    highp float noiseWeight = mix(1.0, 0.30, smoothstep(0.30, 0.95, luma(color)));
+    color += vec3(grainPixel * 0.006 + grainClump * 0.004) * noiseWeight;
+    color += chromaNoise * vec3(0.008, 0.004, 0.009) * noiseWeight;
+
+    highp float vignette = pow(clamp(1.0 - radius * 0.32, 0.0, 1.0), 1.25);
+    color *= mix(0.84, 1.0, vignette);
+
+    COLOR = vec4(clamp(color, 0.0, 1.0), 1.0);
+}
